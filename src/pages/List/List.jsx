@@ -1,13 +1,6 @@
 import { Link } from 'react-router'
 
-const scents = [
-  'floral',
-  'fruity',
-  'citrus',
-  'herb',
-  'woody',
-  'musk',
-]
+const scents = ['floral', 'fruity', 'citrus', 'herb', 'woody', 'musk']
 
 function List() {
   return (
