@@ -6,7 +6,10 @@ function MainLayout() {
     <div className={styles.layout}>
       <header className={styles.header}>
         <div className={styles.container}>
-          <Link to="/">Home</Link>
+          <nav className={styles.nav}>
+            <Link to="/">Home</Link>
+            <Link to="/list">향 목록</Link>
+          </nav>
         </div>
       </header>
 

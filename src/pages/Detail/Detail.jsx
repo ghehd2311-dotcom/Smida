@@ -14,7 +14,7 @@ const scentNames = {
 function Detail() {
   const { scentName } = useParams()
 
-  const name = scentNames[scentName]
+  const name = Object.hasOwn(scentNames, scentName) ? scentNames[scentName] : undefined
 
   if (!name) {
     return (

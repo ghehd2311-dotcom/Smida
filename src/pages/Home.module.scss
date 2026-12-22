@@ -12,7 +12,6 @@
   font-weight: 700;
 
   @include m.mobile {
-    font-color: red;
     font-size: 24px;
   }
 }

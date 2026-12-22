@@ -22,6 +22,11 @@
   flex-shrink: 0;
 }
 
+.nav {
+  display: flex;
+  gap: v.$spacing-md;
+}
+
 .main {
   width: 100%;
   flex: 1;
