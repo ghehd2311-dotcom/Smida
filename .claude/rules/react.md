@@ -1,3 +1,8 @@
+---
+paths:
+  - 'src/**/*.{js,jsx}'
+---
+
 # React Development Rules
 
 ## JavaScript

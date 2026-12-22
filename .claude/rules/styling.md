@@ -1,3 +1,9 @@
+---
+paths:
+  - 'src/**/*.scss'
+  - 'src/**/*.{js,jsx}'
+---
+
 # Styling Rules
 
 ## General

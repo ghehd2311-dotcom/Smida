@@ -2,9 +2,21 @@
 
 ## Project Overview
 
-This is a team frontend project built with React and Vite.
+Smida is a team frontend project that introduces fragrance (scent) categories.
+It is built with React and Vite.
+
+Current routes (defined in `src/routes/AppRouter.jsx`):
+
+- `/` — Home (`src/pages/Home.jsx`)
+- `/list` — Scent list (`src/pages/List/List.jsx`)
+- `/detail/:scentName` — Scent detail (`src/pages/Detail/Detail.jsx`)
+- `*` — NotFound (`src/pages/NotFound.jsx`)
+
+Scent data is currently mock data kept inside the List and Detail pages.
+There is no backend or API yet.
 
 Follow the existing project architecture and coding conventions.
+Respond in Korean unless the user writes in another language.
 
 ## Tech Stack
 
@@ -30,15 +42,20 @@ Follow the existing project architecture and coding conventions.
 
 Follow the existing directory structure.
 
-- src/components: Reusable components
-- src/layouts: Shared layouts
+Existing directories:
+
+- src/layouts: Shared layouts (MainLayout with header/footer)
 - src/pages: Page components
 - src/routes: Routing configuration
-- src/hooks: Custom hooks
 - src/utils: Utility functions
+- src/styles: Global styles, variables, and mixins
+
+Create these only when first needed, following the same naming conventions:
+
+- src/components: Reusable components
+- src/hooks: Custom hooks
 - src/constants: Constants
 - src/assets: Static assets
-- src/styles: Global styles
 
 Do not reorganize directories without approval.
 
@@ -77,6 +94,15 @@ React Compiler is enabled.
 
 - Use the native Fetch API when necessary.
 - Do not introduce Axios or additional API libraries without approval.
+
+## Commands
+
+- `npm install` — install dependencies (Node version: see `.nvmrc`)
+- `npm run dev` — start the development server
+- `npm run build` — production build
+- `npm run lint` — ESLint
+- `npm run format` — apply Prettier formatting
+- `npm run format:check` — check Prettier formatting
 
 ## Verification
 
