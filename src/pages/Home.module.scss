@@ -1,0 +1,23 @@
+@use '../styles/abstracts/variables' as v;
+@use '../styles/abstracts/mixins' as m;
+
+.container {
+  padding: v.$spacing-xl;
+  background-color: v.$color-background;
+}
+
+.title {
+  color: v.$color-primary;
+  font-size: 32px;
+  font-weight: 700;
+
+  @include m.mobile {
+    font-color: red;
+    font-size: 24px;
+  }
+}
+
+.description {
+  margin-top: v.$spacing-md;
+  color: v.$color-text;
+}

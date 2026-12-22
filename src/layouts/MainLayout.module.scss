@@ -1,0 +1,40 @@
+@use '../styles/abstracts/variables' as v;
+
+.layout {
+  display: flex;
+  flex-direction: column;
+
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+}
+
+.container {
+  width: 100%;
+  max-width: v.$container-max-width;
+
+  margin: 0 auto;
+  padding: 0 v.$layout-padding-desktop;
+}
+
+.header {
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.main {
+  width: 100%;
+  flex: 1;
+  min-width: 0;
+}
+
+.footer {
+  width: 100%;
+  flex-shrink: 0;
+}
+
+@media (max-width: v.$mobile) {
+  .container {
+    padding: 0 v.$layout-padding-mobile;
+  }
+}

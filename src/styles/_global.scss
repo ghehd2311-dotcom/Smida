@@ -1,0 +1,24 @@
+@use './abstracts/variables' as v;
+
+html {
+  font-size: 100%;
+}
+
+body {
+  font-family: v.$font-family-base;
+  font-size: v.$font-size-base;
+  font-weight: v.$font-weight-regular;
+  line-height: v.$line-height-base;
+
+  color: v.$color-primary;
+  background-color: v.$color-secondary;
+
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
