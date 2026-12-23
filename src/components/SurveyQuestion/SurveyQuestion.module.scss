@@ -50,6 +50,13 @@ $survey-mobile: 560px;
   text-align: center;
   white-space: pre-line;
   word-break: keep-all;
+
+  // 모바일: 글자를 줄이고, 줄바꿈 위치(\n) 대신 화면 폭에 맞춰 고르게 줄바꿈
+  @media (max-width: $survey-mobile) {
+    font-size: 20px;
+    white-space: normal;
+    text-wrap: balance;
+  }
 }
 
 .options {
