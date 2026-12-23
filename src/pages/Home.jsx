@@ -3,6 +3,10 @@ import SurveyQuestion from '@/components/SurveyQuestion/SurveyQuestion'
 import { surveyQuestions } from '@/constants/surveyQuestions'
 import { container, background, progress } from './Home.module.scss'
 
+import Hero from '@/components/Hero/Hero'
+
+
+
 function Home() {
   const [answers, setAnswers] = useState([])
 
@@ -43,8 +47,8 @@ function Home() {
         vertical={currentQuestion.type === 'intensity'}
         hint={step === 0 ? '답을 고르면 다음으로 넘어가요' : null}
       />
+      <Hero/>
     </div>
   )
 }
-
 export default Home
