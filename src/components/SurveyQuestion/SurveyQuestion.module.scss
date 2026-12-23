@@ -1,0 +1,146 @@
+@use '@/styles/abstracts/variables' as v;
+
+// 시안(docs/오늘의 향기 테스트 페이지.zip) 색상
+$ink: #1b1a1c; // 기본 글자, 고른 선택지 배경
+$soft: #48474a; // 보조 글자
+$line: rgba(27, 26, 28, 0.24); // 테두리
+$plate: rgba(255, 255, 255, 0.4); // 선택지 배경
+$on: #f6f5f2; // 고른 선택지 글자
+
+// 시안의 모바일 기준
+$survey-mobile: 560px;
+
+// 문항 전환: 아래에서 살짝 올라오며 서서히 나타남
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@mixin fade-up($delay) {
+  animation: fadeUp 0.85s cubic-bezier(0.3, 0, 0.3, 1) $delay both;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+.survey {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.question {
+  @include fade-up(0.25s);
+  color: $ink;
+  font-size: clamp(25px, 2.8vw, 42px);
+  font-weight: v.$font-weight-regular;
+  line-height: 1.32;
+  min-height: 2.64em; // 항상 2줄 높이 (line-height 1.32 × 2)
+  text-align: center;
+  white-space: pre-line;
+  word-break: keep-all;
+}
+
+.options {
+  @include fade-up(0.45s);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 24px; // 위아래 16px, 좌우 24px
+  width: 100%;
+  max-width: 634px; // 선택지 305px × 2 + 좌우 간격 24px
+  margin-top: clamp(26px, 5vh, 48px);
+  list-style: none;
+
+  @media (max-width: $survey-mobile) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+    max-width: 330px;
+    margin-top: 24px;
+  }
+}
+
+// 선택지가 3개인 강도 문항: 한 줄에 하나씩
+.optionsVertical {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 440px;
+}
+
+.option {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 62px;
+  padding: 12px 16px;
+  border: 1px solid $line;
+  border-radius: 2px;
+  background-color: $plate;
+  color: $ink;
+  font-size: 17px;
+  text-align: center;
+  word-break: keep-all;
+  transition:
+    background-color 0.45s,
+    color 0.45s,
+    border-color 0.45s;
+
+  // 마우스를 올리면 살짝 밝아짐 (고른 선택지 제외)
+  @media (hover: hover) {
+    &:not([aria-pressed='true']):hover {
+      background-color: rgba($on, 0.72);
+    }
+  }
+
+  // 고른 선택지
+  &[aria-pressed='true'] {
+    border-color: $ink;
+    background-color: $ink;
+    color: $on;
+  }
+
+  @media (max-width: $survey-mobile) {
+    min-height: 52px;
+    padding: 8px 12px;
+    font-size: 16px;
+    line-height: 1.35;
+  }
+}
+
+.undoButton {
+  @include fade-up(0.6s);
+  min-height: 44px;
+  margin-top: 12px;
+  padding: 0 14px;
+  border: none;
+  background: none;
+  color: $soft;
+  font-size: 20px;
+  text-decoration: underline;
+  text-decoration-color: $line;
+  text-underline-offset: 6px;
+  transition: color 0.3s;
+
+  &:hover,
+  &:focus-visible {
+    color: $ink;
+    text-decoration-color: currentColor;
+  }
+}
+
+.hint {
+  @include fade-up(0.7s);
+  margin-top: 20px;
+  color: $soft;
+  font-size: 15px;
+}
