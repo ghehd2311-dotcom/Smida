@@ -1,17 +1,12 @@
-import { Link, Outlet } from 'react-router'
+import { Outlet } from 'react-router'
+
+import Header from '@/components/Header/Header'
 import styles from './MainLayout.module.scss'
 
 function MainLayout() {
   return (
     <div className={styles.layout}>
-      <header className={styles.header}>
-        <div className={styles.container}>
-          <nav className={styles.nav}>
-            <Link to="/">Home</Link>
-            <Link to="/list">향 목록</Link>
-          </nav>
-        </div>
-      </header>
+      <Header />
 
       <main className={styles.main}>
         <div className={styles.container}>
