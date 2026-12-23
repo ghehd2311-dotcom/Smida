@@ -1,0 +1,59 @@
+@use './abstracts/variables' as v;
+
+// 라이트/다크 테마 색상. 다크 전환은 <html data-theme="dark"> 로 동작합니다.
+:root {
+  color-scheme: light;
+
+  --header-height: 68px;
+
+  // 페이지 공통
+  --color-page-bg: #{v.$color-secondary};
+  --color-page-text: #{v.$color-primary};
+
+  // 헤더
+  --color-header-bg: rgba(255, 255, 255, 0.7);
+
+  // 히어로 / 설문 공통
+  --color-bg: #d6d5d2;
+  --color-glow-a: #f4f3f0;
+  --color-glow-b: #b4b3b1;
+  --color-glow-c: #e9e6e0;
+  --color-ink: #1b1a1c;
+  --color-soft: #48474a;
+  --color-line: rgba(27, 26, 28, 0.24);
+  --color-plate: rgba(255, 255, 255, 0.4);
+  --color-on: #f6f5f2;
+  --grain-opacity: 0.62;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-page-bg: #29292a;
+  --color-page-text: #f3f2ef;
+
+  --color-header-bg: rgba(20, 20, 21, 0.6);
+
+  --color-bg: #29292a;
+  --color-glow-a: #4b4a4a;
+  --color-glow-b: #141415;
+  --color-glow-c: #3b3936;
+  --color-ink: #f3f2ef;
+  --color-soft: #c9c7c3;
+  --color-line: rgba(255, 255, 255, 0.26);
+  --color-plate: rgba(20, 20, 21, 0.42);
+  --color-on: #1b1a1c;
+  --grain-opacity: 0.5;
+}
+
+@media (max-width: v.$tablet) {
+  :root {
+    --header-height: 58px;
+  }
+}
+
+@media (max-height: 480px) {
+  :root {
+    --header-height: 46px;
+  }
+}

@@ -10,8 +10,8 @@ body {
   font-weight: v.$font-weight-regular;
   line-height: v.$line-height-base;
 
-  color: v.$color-primary;
-  background-color: v.$color-secondary;
+  color: var(--color-page-text);
+  background-color: var(--color-page-bg);
 
   -webkit-font-smoothing: antialiased;
 }
