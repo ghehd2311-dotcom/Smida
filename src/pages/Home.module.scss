@@ -4,32 +4,30 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: v.$spacing-xl;
-  color: #1b1a1c;
+  color: var(--color-ink);
   font-family: v.$font-family-survey;
   text-align: center;
 }
 
-.background {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background-color: #d6d5d2; // 시안 배경색
-  pointer-events: none;
+// 시안처럼 문항 하나가 한 화면을 차지하고 가운데에 놓입니다
+.survey {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: calc(var(--header-height) + 20px) 0 80px;
 
-  // 그레인 질감
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: url('@/assets/images/grain.png') 0 0 / 360px;
-    opacity: 0.62;
+  @media (max-width: 560px) {
+    padding: calc(var(--header-height) + 6px) 0 72px;
   }
 }
 
 .progress {
   margin-bottom: 18px;
-  color: #48474a;
+  color: var(--color-soft);
   font-family: v.$font-family-base; // 진행 표시는 시안처럼 Pretendard
   font-size: 16px;
   font-variant-numeric: tabular-nums;

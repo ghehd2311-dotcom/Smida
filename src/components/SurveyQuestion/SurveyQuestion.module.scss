@@ -1,12 +1,5 @@
 @use '@/styles/abstracts/variables' as v;
 
-// 시안(docs/오늘의 향기 테스트 페이지.zip) 색상
-$ink: #1b1a1c; // 기본 글자, 고른 선택지 배경
-$soft: #48474a; // 보조 글자
-$line: rgba(27, 26, 28, 0.24); // 테두리
-$plate: rgba(255, 255, 255, 0.4); // 선택지 배경
-$on: #f6f5f2; // 고른 선택지 글자
-
 // 시안의 모바일 기준
 $survey-mobile: 560px;
 
@@ -42,7 +35,7 @@ $survey-mobile: 560px;
 
 .question {
   @include fade-up(0.25s);
-  color: $ink;
+  color: var(--color-ink);
   font-size: clamp(25px, 2.8vw, 42px);
   font-weight: v.$font-weight-regular;
   line-height: 1.32;
@@ -90,10 +83,10 @@ $survey-mobile: 560px;
   width: 100%;
   min-height: 62px;
   padding: 12px 16px;
-  border: 1px solid $line;
+  border: 1px solid var(--color-line);
   border-radius: 2px;
-  background-color: $plate;
-  color: $ink;
+  background-color: var(--color-plate);
+  color: var(--color-ink);
   font-size: 17px;
   text-align: center;
   word-break: keep-all;
@@ -105,15 +98,15 @@ $survey-mobile: 560px;
   // 마우스를 올리면 살짝 밝아짐 (고른 선택지 제외)
   @media (hover: hover) {
     &:not([aria-pressed='true']):hover {
-      background-color: rgba($on, 0.72);
+      background-color: color-mix(in srgb, var(--color-on) 72%, transparent);
     }
   }
 
   // 고른 선택지
   &[aria-pressed='true'] {
-    border-color: $ink;
-    background-color: $ink;
-    color: $on;
+    border-color: var(--color-ink);
+    background-color: var(--color-ink);
+    color: var(--color-on);
   }
 
   @media (max-width: $survey-mobile) {
@@ -131,16 +124,16 @@ $survey-mobile: 560px;
   padding: 0 14px;
   border: none;
   background: none;
-  color: $soft;
+  color: var(--color-soft);
   font-size: 20px;
   text-decoration: underline;
-  text-decoration-color: $line;
+  text-decoration-color: var(--color-line);
   text-underline-offset: 6px;
   transition: color 0.3s;
 
   &:hover,
   &:focus-visible {
-    color: $ink;
+    color: var(--color-ink);
     text-decoration-color: currentColor;
   }
 }
@@ -148,6 +141,6 @@ $survey-mobile: 560px;
 .hint {
   @include fade-up(0.7s);
   margin-top: 20px;
-  color: $soft;
+  color: var(--color-soft);
   font-size: 15px;
 }

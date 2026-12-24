@@ -1,8 +1,9 @@
 import { useState } from 'react'
+import Backdrop from '@/components/Backdrop/Backdrop'
 import Hero from '@/components/Hero/Hero'
 import SurveyQuestion from '@/components/SurveyQuestion/SurveyQuestion'
 import { surveyQuestions } from '@/constants/surveyQuestions'
-import { container, background, progress } from './Home.module.scss'
+import { container, survey, progress } from './Home.module.scss'
 
 function Home() {
   const [answers, setAnswers] = useState([])
@@ -23,28 +24,30 @@ function Home() {
   if (!currentQuestion) {
     return (
       <div className={container}>
-        <div className={background} aria-hidden="true" />
+        <Backdrop />
       </div>
     )
   }
 
   return (
     <div className={container}>
-      <div className={background} aria-hidden="true" />
       <Hero />
-      <p key={`progress-${currentQuestion.id}`} className={progress}>
-        {step + 1} / {surveyQuestions.length}
-      </p>
-      <SurveyQuestion
-        key={currentQuestion.id}
-        question={currentQuestion.question}
-        options={currentQuestion.options}
-        onSelect={handleSelect}
-        onUndo={handleUndo}
-        canUndo={step > 0}
-        vertical={currentQuestion.type === 'intensity'}
-        hint={step === 0 ? '답을 고르면 다음으로 넘어가요' : null}
-      />
+      <section className={survey}>
+        <p key={`progress-${currentQuestion.id}`} className={progress}>
+          {step + 1} / {surveyQuestions.length}
+        </p>
+        <SurveyQuestion
+          key={currentQuestion.id}
+          question={currentQuestion.question}
+          options={currentQuestion.options}
+          onSelect={handleSelect}
+          onUndo={handleUndo}
+          canUndo={step > 0}
+          vertical={currentQuestion.type === 'intensity'}
+          hint={step === 0 ? '답을 고르면 다음으로 넘어가요' : null}
+        />
+      </section>
+      <Backdrop />
     </div>
   )
 }

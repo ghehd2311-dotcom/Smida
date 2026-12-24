@@ -1,0 +1,123 @@
+// 첫 화면과 설문이 함께 쓰는 배경. 화면에 고정해서 섹션 사이에 경계가 생기지 않게 합니다
+.base {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  overflow: hidden;
+  pointer-events: none;
+  background-color: var(--color-bg);
+}
+
+.glow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+
+  i {
+    position: absolute;
+    width: 130vmax;
+    height: 130vmax;
+    border-radius: 50%;
+    opacity: 0.95;
+    will-change: transform;
+  }
+
+  i:nth-child(1) {
+    left: -55vmax;
+    top: -60vmax;
+    background: radial-gradient(closest-side, var(--color-glow-a), transparent);
+    animation: drift-a 60s ease-in-out infinite alternate;
+  }
+
+  i:nth-child(2) {
+    left: 0;
+    top: 10vmax;
+    background: radial-gradient(closest-side, var(--color-glow-b), transparent);
+    animation: drift-b 70s ease-in-out infinite alternate;
+  }
+
+  i:nth-child(3) {
+    left: 45vmax;
+    top: -75vmax;
+    background: radial-gradient(closest-side, var(--color-glow-c), transparent);
+    animation: drift-c 80s ease-in-out infinite alternate;
+  }
+}
+
+.grain {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+
+  background: url('@/assets/images/grain.png') 0 0 / 360px;
+  opacity: var(--grain-opacity);
+}
+
+// ── 좌우 가장자리 흐림 ──
+.edge {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  --wide: clamp(50px, 14vw, 260px);
+  --narrow: clamp(28px, 7vw, 130px);
+
+  i {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: var(--w);
+    -webkit-backdrop-filter: blur(var(--r));
+    backdrop-filter: blur(var(--r));
+  }
+
+  i:nth-child(-n + 2) {
+    --w: var(--wide);
+    --r: 2.5px;
+  }
+
+  i:nth-child(n + 3) {
+    --w: var(--narrow);
+    --r: 5px;
+  }
+
+  i:nth-child(odd) {
+    left: 0;
+    -webkit-mask: linear-gradient(90deg, #000 15%, transparent);
+    mask: linear-gradient(90deg, #000 15%, transparent);
+  }
+
+  i:nth-child(even) {
+    right: 0;
+    -webkit-mask: linear-gradient(270deg, #000 15%, transparent);
+    mask: linear-gradient(270deg, #000 15%, transparent);
+  }
+}
+
+@keyframes drift-a {
+  to {
+    transform: translate3d(9vmax, 7vmax, 0);
+  }
+}
+
+@keyframes drift-b {
+  to {
+    transform: translate3d(-10vmax, -8vmax, 0);
+  }
+}
+
+@keyframes drift-c {
+  to {
+    transform: translate3d(-5vmax, 10vmax, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow i {
+    animation: none;
+  }
+}
