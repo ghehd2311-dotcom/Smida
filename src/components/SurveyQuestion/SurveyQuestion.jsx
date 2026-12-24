@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react'
 import {
   survey,
+  number as numberStyle,
   question as questionStyle,
   options as optionsStyle,
   option,
@@ -8,20 +8,23 @@ import {
   hint as hintStyle,
 } from './SurveyQuestion.module.scss'
 
-// 고른 선택지를 검정으로 보여준 뒤 다음 문항으로 넘어가기까지의 시간
-const SELECT_DELAY = 520
-
-function SurveyQuestion({ question, options, value, onSelect, onUndo, canUndo = true, hint }) {
-  const [selected, setSelected] = useState(null)
-
-  useEffect(() => {
-    if (selected === null) return
-    const timer = setTimeout(() => onSelect(selected), SELECT_DELAY)
-    return () => clearTimeout(timer)
-  }, [selected, onSelect])
-
+function SurveyQuestion({
+  active,
+  number,
+  total,
+  question,
+  options,
+  value,
+  onSelect,
+  onUndo,
+  canUndo = true,
+  hint,
+}) {
   return (
-    <section className={survey}>
+    <section className={survey} data-active={active}>
+      <p className={numberStyle}>
+        {number} / {total}
+      </p>
       <h2 className={questionStyle}>{question}</h2>
 
       <ul className={optionsStyle} data-count={options.length}>
@@ -30,10 +33,8 @@ function SurveyQuestion({ question, options, value, onSelect, onUndo, canUndo = 
             <button
               type="button"
               className={option}
-              aria-pressed={(selected ?? value) === item.value}
-              onClick={() => {
-                if (selected === null) setSelected(item.value)
-              }}
+              aria-pressed={value === item.value}
+              onClick={() => onSelect(item.value)}
             >
               {item.label}
             </button>

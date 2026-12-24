@@ -34,7 +34,7 @@ function ThemeButton({ isDark, onClick, className }) {
   )
 }
 
-function Header({ answered = 0, total = 8 }) {
+function Header({ answered = 0, total = 8, progress = 0 }) {
   const [isOpen, setIsOpen] = useState(false)
   const { pathname } = useLocation()
   const navigate = useNavigate()
@@ -111,7 +111,7 @@ function Header({ answered = 0, total = 8 }) {
       {pathname === '/' && (
         <div
           className={styles.progress}
-          style={{ transform: `scaleX(${answered / total})` }}
+          style={{ transform: `scaleX(${progress})` }}
           aria-hidden="true"
         />
       )}
