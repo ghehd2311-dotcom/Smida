@@ -28,21 +28,18 @@
     left: -55vmax;
     top: -60vmax;
     background: radial-gradient(closest-side, var(--color-glow-a), transparent);
-    animation: drift-a 60s ease-in-out infinite alternate;
   }
 
   i:nth-child(2) {
     left: 0;
     top: 10vmax;
     background: radial-gradient(closest-side, var(--color-glow-b), transparent);
-    animation: drift-b 70s ease-in-out infinite alternate;
   }
 
   i:nth-child(3) {
     left: 45vmax;
     top: -75vmax;
     background: radial-gradient(closest-side, var(--color-glow-c), transparent);
-    animation: drift-c 80s ease-in-out infinite alternate;
   }
 }
 
@@ -95,29 +92,5 @@
     right: 0;
     -webkit-mask: linear-gradient(270deg, #000 15%, transparent);
     mask: linear-gradient(270deg, #000 15%, transparent);
-  }
-}
-
-@keyframes drift-a {
-  to {
-    transform: translate3d(9vmax, 7vmax, 0);
-  }
-}
-
-@keyframes drift-b {
-  to {
-    transform: translate3d(-10vmax, -8vmax, 0);
-  }
-}
-
-@keyframes drift-c {
-  to {
-    transform: translate3d(-5vmax, 10vmax, 0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .glow i {
-    animation: none;
   }
 }
