@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import { getMatches, getRanking, loadAnswers } from '@/utils/surveyResult'
 import styles from './List.module.scss'
 import calla from '@/assets/scents/calla.webp'
 import peach from '@/assets/scents/peach.webp'
@@ -7,7 +8,7 @@ import rosemary from '@/assets/scents/rosemary.webp'
 import birch from '@/assets/scents/birch.webp'
 import cotton from '@/assets/scents/cotton.webp'
 
-// 일단 목업으로 진행 (id 는 Detail 페이지의 scentName 과 동일, match 는 예시 값)
+// 일단 목업으로 진행 (id 는 Detail 페이지의 scentName 과 동일, match 는 설문 전에 보여줄 예시 값)
 const scents = [
   {
     id: 'floral',
@@ -71,9 +72,21 @@ const scents = [
   },
 ]
 
-const sortedScents = [...scents].sort((a, b) => b.match - a.match)
+// 설문 답변이 있으면 적합도와 순위를 계산
+function getSortedScents(answers) {
+  if (!answers) return [...scents].sort((a, b) => b.match - a.match)
+
+  const matches = getMatches(answers)
+
+  return getRanking(answers).map((id) => ({
+    ...scents.find((scent) => scent.id === id),
+    match: matches[id],
+  }))
+}
 
 function List() {
+  const sortedScents = getSortedScents(loadAnswers())
+
   return (
     <section className={styles.list}>
       <header className={styles.header}>
