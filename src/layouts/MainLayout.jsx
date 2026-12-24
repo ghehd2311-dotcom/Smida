@@ -13,12 +13,6 @@ function MainLayout() {
           <Outlet />
         </div>
       </main>
-
-      <footer className={styles.footer}>
-        <div className={styles.container}>
-          <p>Footer</p>
-        </div>
-      </footer>
     </div>
   )
 }
