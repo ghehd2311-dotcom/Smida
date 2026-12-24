@@ -84,10 +84,6 @@ function List() {
   const matches = getMatches(picks)
   const sortedScents = getRanking(picks).map((id) => scents.find((scent) => scent.id === id))
 
-  function handleEdit() {
-    navigate('/', { state: { step: 1 } })
-  }
-
   function handleRetake() {
     resetAnswers()
     navigate('/')
@@ -111,9 +107,6 @@ function List() {
         </div>
 
         <div className={styles.actions}>
-          <button type="button" className={styles.edit} onClick={handleEdit}>
-            답변 수정하기
-          </button>
           <button type="button" className={styles.retake} onClick={handleRetake}>
             다시 설문하기
           </button>
