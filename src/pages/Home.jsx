@@ -1,31 +1,33 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router'
 import Hero from '@/components/Hero/Hero'
 import SurveyQuestion from '@/components/SurveyQuestion/SurveyQuestion'
 import { surveyQuestions } from '@/constants/surveyQuestions'
+import { saveAnswers } from '@/utils/surveyResult'
 import { container, background, progress } from './Home.module.scss'
 
 function Home() {
   const [answers, setAnswers] = useState([])
+  const navigate = useNavigate()
 
   const step = answers.length
   const currentQuestion = surveyQuestions[step]
 
   function handleSelect(value) {
-    setAnswers([...answers, value])
+    const nextAnswers = [...answers, value]
+
+    // 마지막 문항까지 답하면 저장하고 추천 결과로 이동
+    if (nextAnswers.length === surveyQuestions.length) {
+      saveAnswers(nextAnswers)
+      navigate('/list')
+      return
+    }
+
+    setAnswers(nextAnswers)
   }
 
   function handleUndo() {
     setAnswers(answers.slice(0, -1))
-  }
-
-  // 8문항을 모두 답한 상태: answers 로 결과를 계산해 결과 화면(다른 팀원 담당)으로 연결 예정
-  // 예) getSurveyResult(answers) - src/utils/surveyResult.js
-  if (!currentQuestion) {
-    return (
-      <div className={container}>
-        <div className={background} aria-hidden="true" />
-      </div>
-    )
   }
 
   return (
