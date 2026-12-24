@@ -50,7 +50,7 @@ function Home() {
     lastKey.current = location.key
 
     const open = getOpenPanel(answersRef.current)
-    const target = location.state?.toSurvey ? open : 0
+    const target = location.state?.step ?? (location.state?.toSurvey ? open : 0)
 
     if (first) {
       setMax(open)

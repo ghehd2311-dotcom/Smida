@@ -1,43 +1,57 @@
 @use '../../styles/abstracts/variables' as v;
 @use '../../styles/abstracts/mixins' as m;
 
-// 참고 디자인(추천 결과 카드 리스트)의 무채색 톤
-$ink: #1b1a1c;
-$soft: #48474a;
-$line: rgb(27 26 28 / 24%);
+// 참고 디자인(추천 결과 카드 리스트). 색은 테마 변수를 써서 밤 모드를 따름
 $card-height: 534px;
 $info-height: 160px;
+$narrow: 560px; // 카드가 1열이 되는 폭 (시안 기준)
 
 .list {
   position: relative;
   z-index: 0;
-  padding: 0 0 96px;
-  color: $ink;
+  padding: 0 0 24px;
+  color: var(--color-ink);
 
-  // 화면 폭 전체에 깔리는 밝은 무채색 배경
-  &::before {
+  // 화면 폭 전체에 깔리는 배경: 색과 빛(::before), 그 위의 질감(::after)
+  &::before,
+  &::after {
     content: '';
     position: absolute;
     z-index: -1;
     inset: 0 50% 0 auto;
     width: 100vw;
     margin-right: -50vw;
+    pointer-events: none;
+  }
+
+  &::before {
     background:
-      url('../../assets/images/grain.png') 0 0 / 360px,
-      radial-gradient(60% 50% at 0% 0%, #f4f3f0, transparent 70%),
-      radial-gradient(50% 45% at 50% 100%, #b4b3b1, transparent 70%),
-      radial-gradient(50% 50% at 100% 0%, #e9e6e0, transparent 70%),
-      #d6d5d2;
+      radial-gradient(60% 50% at 0% 0%, var(--color-glow-a), transparent 70%),
+      radial-gradient(50% 45% at 50% 100%, var(--color-glow-b), transparent 70%),
+      radial-gradient(50% 50% at 100% 0%, var(--color-glow-c), transparent 70%), var(--color-bg);
+  }
+
+  &::after {
+    background: url('@/assets/images/grain.png') 0 0 / 360px;
+    opacity: var(--grain-opacity);
   }
 }
 
 .header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 20px 32px;
+  align-items: end;
   padding: clamp(36px, 6vh, 68px) 0 clamp(28px, 4vh, 44px);
+
+  @media (max-width: $narrow) {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .eyebrow {
   margin-bottom: 10px;
-  color: $soft;
+  color: var(--color-soft);
   font-size: 16px;
 }
 
@@ -48,31 +62,86 @@ $info-height: 160px;
   line-height: 1.16;
 }
 
-.note {
+.answers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-top: 18px;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+}
+
+.answersLabel {
+  padding-right: 12px;
+  color: var(--color-soft);
+}
+
+.answer {
+  padding: 4px 12px;
+  border: 1px solid var(--color-line);
+  border-radius: 2px;
+  background: var(--color-plate);
+}
+
+.intensity {
   margin-top: 14px;
-  color: $soft;
-  font-size: 14px;
+  font-size: 16px;
+}
+
+.actions {
+  display: grid;
+  gap: 12px;
+  justify-items: end;
+
+  @media (max-width: $narrow) {
+    justify-items: start;
+  }
+}
+
+.edit,
+.retake {
+  background: none;
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 4px;
+  }
+}
+
+.edit {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  color: var(--color-soft);
+  font-size: 15px;
+  text-decoration: underline;
+  text-decoration-color: var(--color-line);
+  text-underline-offset: 6px;
+  transition: color 0.3s;
+
+  @media (hover: hover) {
+    &:hover {
+      color: var(--color-ink);
+      text-decoration-color: currentColor;
+    }
+  }
 }
 
 .retake {
   min-height: 48px;
-  margin-top: 20px;
   padding: 0 20px;
-  border: 1px solid $ink;
+  border: 1px solid var(--color-ink);
   border-radius: 2px;
-  background: none;
-  color: $ink;
-  white-space: nowrap;
-
-  &:focus-visible {
-    outline: 2px solid $ink;
-    outline-offset: 4px;
-  }
+  color: var(--color-ink);
 
   @media (hover: hover) {
     &:hover {
-      background-color: $ink;
-      color: #f6f5f2;
+      background-color: var(--color-ink);
+      color: var(--color-on);
     }
   }
 }
@@ -86,32 +155,49 @@ $info-height: 160px;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  @include m.mobile {
+  @media (max-width: $narrow) {
     grid-template-columns: minmax(0, 1fr);
     gap: 14px;
   }
 }
 
-// 이미지 영역 + 정보 영역을 한 장의 반투명 흰 카드로, 모든 카드가 같은 높이
+// 이미지 영역 + 정보 영역을 한 장의 반투명 카드로, 모든 카드가 같은 높이
+// 순서(--k)대로 차례로 떠오름
 .card {
   position: relative;
   display: grid;
   grid-template-rows: calc(#{$card-height} - #{$info-height}) $info-height;
   height: $card-height;
   overflow: hidden;
-  border: 1px solid $line;
+  border: 1px solid var(--color-line);
   border-radius: 3px;
   background: rgb(255 255 255 / 70%);
   transition: border-color 0.4s;
+  animation: rise 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--k) * 0.14s + 0.25s) backwards;
 
-  &:hover,
-  &:focus-within {
-    border-color: $ink;
-  }
-
-  @include m.mobile {
+  @media (max-width: $narrow) {
     height: 500px;
     grid-template-rows: calc(500px - #{$info-height}) $info-height;
+  }
+}
+
+:global(:root[data-theme='dark']) .card {
+  background:
+    radial-gradient(circle at 68% 16%, rgb(255 255 255 / 13%), transparent 70%), rgb(20 20 21 / 55%);
+}
+
+// 상세로 연결되는 카드만 테두리 강조
+.linked {
+  &:hover,
+  &:focus-within {
+    border-color: var(--color-ink);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 26px;
   }
 }
 
@@ -134,7 +220,7 @@ $info-height: 160px;
 
 .label {
   left: 20px;
-  color: $soft;
+  color: var(--color-soft);
 }
 
 .match {
@@ -182,6 +268,14 @@ $info-height: 160px;
   letter-spacing: -0.045em;
   line-height: 34px;
   white-space: nowrap;
+
+  @media (max-width: 900px) {
+    font-size: 26px;
+  }
+
+  @media (max-width: $narrow) {
+    font-size: 27px;
+  }
 }
 
 // 카드 전체를 클릭 영역으로 넓힘 (링크는 카드당 하나)
@@ -200,7 +294,7 @@ $info-height: 160px;
   }
 
   &:focus-visible::after {
-    outline: 2px solid $ink;
+    outline: 2px solid var(--color-ink);
     outline-offset: -3px;
   }
 }
@@ -211,6 +305,10 @@ $info-height: 160px;
   letter-spacing: -0.01em;
   line-height: 24px;
   text-wrap: balance;
+
+  span {
+    display: block;
+  }
 }
 
 .meta {
@@ -218,14 +316,14 @@ $info-height: 160px;
   justify-content: space-between;
   gap: 10px;
   margin-top: 12px;
-  color: $soft;
+  color: var(--color-soft);
   font-size: 13px;
   line-height: 20px;
   white-space: nowrap;
 }
 
 .more {
-  color: $ink;
+  color: var(--color-ink);
   font-weight: v.$font-weight-semibold;
   text-decoration: underline;
   text-underline-offset: 5px;
@@ -240,6 +338,7 @@ $info-height: 160px;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .edit,
   .card,
   .object,
   .object img {
