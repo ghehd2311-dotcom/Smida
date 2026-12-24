@@ -23,9 +23,6 @@
   position: relative;
   isolation: isolate;
 
-  // 마지막 섹션 아래 여백 (시안 값)
-  padding-bottom: 72px;
-
   // 첫 화면(대표 화면) 높이
   --e: clamp(540px, 100svh - var(--header-height), 1100px);
 
@@ -93,11 +90,9 @@
     border-bottom: 1px solid var(--color-line);
   }
 
-  // 가구 사진 배경도 어둡게 (시안 밤 화면 값)
-  .photo.object {
-    background:
-      radial-gradient(circle at 68% 20%, rgba(255, 255, 255, 0.16), transparent 75%),
-      rgba(0, 0, 0, 0.18);
+  // 가구 사진 바탕도 어둡게
+  .furniturePhoto {
+    background: rgba(255, 255, 255, 0.06);
   }
 }
 
@@ -154,7 +149,8 @@
 .stool {
   width: calc(323 * var(--z));
   left: calc(50% - 169 * var(--z));
-  top: calc(50% - 213 * var(--z));
+  top: calc(50% - 175 * var(--z));
+  rotate: 2deg;
 }
 
 .near {
@@ -191,69 +187,62 @@
   pointer-events: none;
 }
 
-// 맨 아래: 굵은 제목 한 줄 + 설명
-.say {
-  position: absolute;
-  z-index: 3;
-  left: 20px;
-  right: 20px;
-  bottom: max(40px, 6.5vh);
-  text-align: center;
-}
-
-.title {
-  margin: 0 0 6px;
-  font-size: clamp(20px, 1.7vw, 25px);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-}
-
-.description {
-  margin: 0;
-  font-size: clamp(16px, 1.35vw, 20px);
-}
-
 // ── 향 소개 ──
-// 머리말·제목·설명을 가운데 정렬
+// 머리말·큰 제목·질문·설명을 가운데 정렬 (새 시안 기준 폭 1160px)
 .intro {
-  max-width: 1240px;
+  max-width: 1160px;
   margin: 0 auto;
-  padding-top: clamp(56px, 9vh, 112px);
+  padding-top: 72px;
   text-align: center;
 }
 
-// 금빛 머리말 (예: 시트러스 · 프레시)
+// 머리말 (예: CITRUS / 시트러스 · 프레시)
 .introLabel {
-  margin: 0 0 14px;
-  font-size: 15px;
-  letter-spacing: 0.04em;
-  word-spacing: 0.3em;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0 14px;
+  margin: 0 0 8px;
+  font-size: 16px;
+  color: var(--color-soft);
+
+  // 영어 계열 이름은 글자 사이를 넓게
+  span:first-child {
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
 }
 
-// 제목. 강조 부분 아래쪽에 형광펜처럼 옅은 노란 띠
+// 페이지 제목 (예: 톡 쏘는 레몬 향). 아주 크고 얇은 명조
 .introTitle {
   margin: 0;
-  font-size: clamp(24px, 2.6vw, 36px);
-  font-weight: 400;
-  line-height: 1.4;
-  letter-spacing: -0.03em;
+  font-family: 'Noto Serif KR', serif;
+  font-size: clamp(40px, 5.15vw, 74px);
+  font-weight: 300;
+  line-height: 1.3;
+  letter-spacing: -0.035em;
   text-wrap: balance;
+}
 
-  mark {
-    color: inherit;
-    background: linear-gradient(
-      transparent 58%,
-      color-mix(in srgb, var(--mark-color) 26%, transparent) 58%
-    );
-  }
+// 제목 아래 질문 한 줄 (명조)
+.introQuestion {
+  margin: 14px 0 0;
+  font-family: 'Noto Serif KR', serif;
+  font-size: clamp(22px, 2.65vw, 38px);
+  font-weight: 300;
+  line-height: 1.45;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
 }
 
 // 설명 두 줄 (한 줄씩 끊어 보여 줌)
 .introText {
-  margin: 18px 0 0;
-  font-size: 17px;
-  line-height: 1.85;
+  margin: 14px 0 0;
+  font-size: 19px;
+  line-height: 1.8;
   color: var(--color-soft);
+  text-wrap: balance;
 
   span {
     display: block;
@@ -264,7 +253,8 @@
 .metrics {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin: 36px 0 0;
+  margin: 28px 0 0;
+  padding: 27px 0;
   border-top: 1px solid var(--color-line);
   border-bottom: 1px solid var(--color-line);
 
@@ -272,8 +262,7 @@
     display: flex;
     justify-content: center;
     align-items: baseline;
-    gap: 24px;
-    margin: 22px 0;
+    gap: 30px;
   }
 
   div + div {
@@ -281,24 +270,28 @@
   }
 
   dt {
-    font-size: 14px;
+    font-size: 15px;
     color: var(--color-soft);
   }
 
   dd {
     margin: 0;
-    font-size: 19px;
+    font-size: 20px;
   }
 }
 
 // 좁은 화면: 지표 2칸씩, 설명은 이어서 흐르게
 @media (max-width: 760px) {
+  .introText {
+    font-size: 17px;
+  }
+
   .metrics {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 0;
 
     div {
       gap: 14px;
-      margin: 0;
       padding: 18px 0;
     }
 
@@ -308,6 +301,10 @@
 
     div:nth-child(n + 3) {
       border-top: 1px solid var(--color-line);
+    }
+
+    dd {
+      font-size: 18px;
     }
   }
 
@@ -321,305 +318,366 @@
   }
 }
 
-// ── 아래 섹션 공통 ──
-.section {
-  max-width: 1240px;
+// ── 거실 사진 ──
+.living {
+  // 레이아웃 컨테이너를 벗어나 화면 전체 폭으로 펼침
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+}
+
+// 가운데 제목 (얇은 명조)
+.livingTitle {
+  max-width: 1160px;
   margin: 0 auto;
-  padding-top: clamp(56px, 9vh, 112px);
-}
-
-.sectionTitle {
-  margin: 0;
-  font-size: clamp(27px, 3.1vw, 44px);
-  font-weight: 400;
-  line-height: 1.32;
-  letter-spacing: -0.045em;
+  padding: 68px 20px 44px;
+  font-size: clamp(26px, 2.7vw, 39px);
+  font-weight: 300;
+  line-height: 1.4;
+  letter-spacing: -0.035em;
+  text-align: center;
   text-wrap: balance;
 }
 
-// ── 향의 구성 ──
-// 세 칸 폭을 점점 넓게 (향이 오래 남는 시간만큼)
-.noteSteps {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 2.1fr);
-  margin-top: 26px;
+// 사진 칸: 높이는 화면 폭의 절반(최소 320px, 최대 720px)
+.livingPhoto {
+  position: relative;
+  height: clamp(320px, 50vw, 720px);
+  overflow: hidden;
+  container-type: size;
+}
 
-  div {
-    padding-right: 20px;
-  }
+// 사진 + 번호를 함께 담는 2:1 틀. 칸을 빈틈없이 덮고 가운데 정렬
+// (번호가 사진의 같은 자리에 붙어 있도록 사진과 같이 움직임)
+.livingFrame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100cqw, 200cqh);
+  aspect-ratio: 2 / 1;
+  translate: -50% -50%;
 
-  // 색 막대: 칸 사이 틈 없이 이어지도록 오른쪽 여백만큼 늘림
-  i {
+  img {
     display: block;
-    height: 92px;
-    margin: 0 -20px 18px 0;
-    background: var(--note-color);
-  }
-
-  div:nth-child(2) i {
-    opacity: 0.62;
-  }
-
-  div:nth-child(3) i {
-    opacity: 0.3;
-  }
-
-  h3 {
-    margin: 14px 0 6px;
-    font-size: 21px;
-    font-weight: 500;
-    line-height: 1.25;
-    letter-spacing: -0.03em;
-  }
-
-  p {
-    margin: 0;
-    font-size: 16px;
+    width: 100%;
+    height: 100%;
   }
 }
 
-// 노트 단계 이름 (예: 톱 노트 · 첫 15분)
-.noteSteps .stage {
+// 사진 위 번호 동그라미 (사진 위라 테마와 상관없이 같은 색)
+.spot {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: #1b1a1c;
+  box-shadow: 0 0 0 5px rgba(255, 250, 240, 0.72);
+  color: #fff;
   font-size: 15px;
-  color: var(--color-soft);
+  font-weight: 500;
+  line-height: 1;
 }
 
-// 모바일: 한 줄에 하나씩, 색 막대는 왼쪽 세로 띠로
-@media (max-width: 560px) {
-  .noteSteps {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 22px;
-
-    div {
-      display: grid;
-      grid-template-columns: 64px minmax(0, 1fr);
-      column-gap: 16px;
-      padding: 0;
-    }
-
-    i {
-      grid-row: 1 / 5;
-      height: 100%;
-      margin: 0;
-    }
-
-    h3 {
-      margin: 4px 0;
-    }
-  }
-}
-
-// ── 이런 순간에 어울려요 / 사용 팁 ──
-.moments {
+// 어울리는 색 띠 4칸
+.palette {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(24px, 6vw, 96px);
-
-  h3 {
-    margin: 0 0 14px;
-    font-size: 24px;
-    font-weight: 500;
-    line-height: 1.25;
-    letter-spacing: -0.03em;
-  }
-
-  ul {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  // 목록 한 줄마다 위에 가는 선, 마지막 줄은 아래에도 선
-  li {
-    padding: 13px 0;
-    border-top: 1px solid var(--color-line);
-    font-size: 17px;
-  }
-
-  li:last-child {
-    border-bottom: 1px solid var(--color-line);
-  }
-
-  p {
-    margin: 0;
-    padding-top: 13px;
-    border-top: 1px solid var(--color-line);
-    font-size: 17px;
-    line-height: 1.7;
-  }
-}
-
-// 좁은 화면: 위아래로
-@media (max-width: 820px) {
-  .moments {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-// ── 섹션 머리 (머리말 + 제목 + 설명) ──
-.sectionHead {
-  margin-bottom: clamp(20px, 3vh, 34px);
-}
-
-// 작은 회색 머리말 (예: 공간 스타일링)
-.label {
-  margin: 0 0 8px;
-  font-size: 16px;
-  color: var(--color-soft);
-}
-
-.sectionText {
-  max-width: 36em;
-  margin: 12px 0 0;
-  color: var(--color-soft);
-  text-wrap: balance;
-}
-
-// ── 카드 목록 (공간 스타일링 · 가구 추천 공통) ──
-.cards {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(12px, 1.6vw, 22px);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   margin: 0;
   padding: 0;
   list-style: none;
 
   li {
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    border: 1px solid var(--color-line);
-    border-radius: 3px;
-    background: var(--color-plate);
+    font-size: 16px;
+    line-height: 54px;
+    text-align: center;
+    color: #1b1a1c;
   }
 }
 
-// 정사각형 사진 칸. 마우스를 올리면 사진이 살짝 커짐
-.photo {
-  position: relative;
-  aspect-ratio: 1;
-  overflow: hidden;
+// 어두운 칸(올리브)은 흰 글씨
+.palette .paletteDark {
+  color: #fff;
+}
 
-  img {
+@media (max-width: 560px) {
+  .palette li {
+    font-size: 14px;
+    line-height: 46px;
+  }
+}
+
+// ── 향의 구성 (새 시안) ──
+// 왼쪽 제목 : 오른쪽 목록 = 406 : 754
+.notes {
+  display: grid;
+  grid-template-columns: minmax(0, 406fr) minmax(0, 754fr);
+  gap: 24px 0;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding-top: 64px;
+}
+
+.notesTitle {
+  margin: 0;
+  font-size: clamp(27px, 2.6vw, 37px);
+  font-weight: 300;
+  line-height: 1.4;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.noteSteps {
+  display: grid;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 208px minmax(0, 1fr);
+    gap: 4px 0;
+    padding: 8px 0 8px 22px;
+  }
+
+  // 왼쪽 노란 띠: 뒤로 갈수록 옅게
+  li::before {
+    content: '';
     position: absolute;
-    inset: 0;
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 1.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+    inset: 0 auto 0 0;
+    width: 5px;
+    background: var(--note-color);
   }
-}
 
-@media (hover: hover) {
-  .cards li:hover .photo img {
-    transform: scale(1.04);
+  li:nth-child(2)::before {
+    opacity: 0.62;
   }
-}
 
-.cardBody {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  padding: 18px clamp(14px, 1.4vw, 22px) 22px;
+  li:nth-child(3)::before {
+    opacity: 0.3;
+  }
 
   h3 {
-    margin: 0 0 8px;
+    margin: 0;
     font-size: 21px;
-    font-weight: 500;
-    line-height: 1.25;
+    font-weight: 400;
+    line-height: 1.45;
     letter-spacing: -0.03em;
   }
 
   p {
+    margin: 5px 0 0;
+    color: var(--color-soft);
+  }
+}
+
+// 단계 이름 (예: 첫 향 / 처음 15분)
+.noteSteps .stage {
+  margin: 0;
+  font-size: 15px;
+  line-height: 2.1;
+
+  span {
+    margin: 0 6px;
+  }
+}
+
+// 좁은 화면: 제목 위, 목록 아래
+@media (max-width: 820px) {
+  .notes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+// 모바일: 단계 이름을 이름 위로
+@media (max-width: 560px) {
+  .noteSteps li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+// ── 이런 순간에 어울려요 / 은은하게 즐기는 팁 (새 시안) ──
+.moments {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  max-width: 1160px;
+  margin: 40px auto 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-line);
+
+  h3 {
     margin: 0;
-    font-size: 16px;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.45;
+    letter-spacing: -0.03em;
+  }
+
+  p {
+    margin: 6px 0 0;
+    color: var(--color-soft);
+  }
+}
+
+// 좁은 화면: 위아래로
+@media (max-width: 560px) {
+  .moments {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+// ── 아래 버튼 줄 ──
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 24px;
+  max-width: 1160px;
+  margin: 84px auto 0;
+  padding: 28px 0 64px;
+  border-top: 1px solid var(--color-line);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 16px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.share {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 28px;
+  border: 0;
+  background: #1b1a1c;
+  color: #fff;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+// 링크 아이콘 (글자 색을 따라감)
+.share svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+// 밤 모드: 검은 바탕 위에서 보이도록 색을 뒤집음
+:global(:root[data-theme='dark']) .share {
+  background: var(--color-ink);
+  color: var(--color-page-bg);
+}
+
+// 맨 아래 작은 문구
+.footnote {
+  margin: 0;
+  font-size: 14px;
+  line-height: 44px;
+  color: var(--color-soft);
+  text-align: center;
+}
+
+// ── 노란 네모가 붙은 작은 머리말 (예: 가구 추천 / 체크 패브릭 거실) ──
+.tag {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 14px;
+  margin: 0 0 8px;
+  font-size: 15px;
+  color: var(--color-soft);
+
+  &::before {
+    content: '';
+    width: 12px;
+    height: 12px;
+    background: var(--note-color);
+  }
+}
+
+// ── 가구 추천 (새 시안) ──
+.furniture {
+  max-width: 1160px;
+  margin: 50px auto 0;
+  padding-top: 32px;
+  border-top: 1px solid var(--color-line);
+}
+
+.furnitureTitle {
+  margin: 0;
+  font-size: clamp(27px, 2.6vw, 37px);
+  font-weight: 300;
+  line-height: 1.4;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.furnitureList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 36px 24px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+
+  h3 {
+    margin: 22px 0 0;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.45;
+    letter-spacing: -0.03em;
+  }
+
+  p {
+    margin: 8px 0 0;
+    color: var(--color-soft);
     text-wrap: pretty;
   }
 }
 
-// 색 견본 동그라미
-.swatches {
-  display: flex;
-  gap: 6px;
-  margin: 16px 0;
-
-  i {
-    width: 26px;
-    height: 26px;
-    border: 1px solid var(--color-line);
-    border-radius: 50%;
-  }
-}
-
-.cardBody .cardNote {
-  font-size: 15px;
-  color: var(--color-soft);
-}
-
-// 좁은 화면: 카드 한 줄에 하나
-@media (max-width: 760px) {
-  .cards {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .photo {
-    aspect-ratio: 1 / 0.86;
-  }
-}
-
-@media (max-width: 400px) {
-  .cardBody {
-    padding: 14px 12px 16px;
-  }
-}
-
-// ── 가구 추천 ──
-// 한 줄에 4개, 좁은 화면에서는 2개
-.cards.furniture {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
-@media (max-width: 900px) {
-  .cards.furniture {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-// 가구 사진은 좁은 화면에서도 정사각형 유지
-@media (max-width: 760px) {
-  .cards.furniture .photo {
-    aspect-ratio: 1;
-  }
-}
-
-// 가구 사진: 배경을 채우지 않고 여백을 둔 채 통째로 보여 줌 + 은은한 빛 배경
-.photo.object {
-  background:
-    radial-gradient(circle at 68% 20%, rgba(255, 255, 255, 0.75), transparent 75%),
-    rgba(27, 26, 28, 0.05);
+// 정사각형 사진 칸 + 왼쪽 위 번호
+.furniturePhoto {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: #fef9f3;
 
   img {
-    object-fit: contain;
-    padding: 9%;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  span {
+    position: absolute;
+    left: 21px;
+    top: 14px;
+    color: var(--color-soft);
   }
 }
 
-// 종류(작은 회색) 바로 아래 이름
-.cardBody .cardNote + h3 {
-  margin: 4px 0 6px;
-}
-
-// 가격 줄: 카드 맨 아래에 붙음
-.price {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: auto;
-  padding-top: 16px;
-  font-size: 15px;
+// 좁은 화면: 한 줄에 하나
+@media (max-width: 760px) {
+  .furnitureList {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 // 태블릿·폰 세로 화면: 큰 영어 글자를 화면 폭에 맞춤
@@ -665,9 +723,5 @@
   .bigName {
     top: 52%;
     font-size: 25vw;
-  }
-
-  .say {
-    bottom: 7%;
   }
 }
