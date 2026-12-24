@@ -15,6 +15,9 @@ function useTheme() {
   }, [theme])
 
   function toggleTheme() {
+    const root = document.documentElement
+    root.classList.add('theme-switching')
+    setTimeout(() => root.classList.remove('theme-switching'), 1100)
     setTheme((current) => (current === 'dark' ? 'light' : 'dark'))
   }
 

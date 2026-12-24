@@ -3,7 +3,6 @@ import {
   survey,
   question as questionStyle,
   options as optionsStyle,
-  optionsVertical,
   option,
   undoButton,
   hint as hintStyle,
@@ -12,15 +11,7 @@ import {
 // 고른 선택지를 검정으로 보여준 뒤 다음 문항으로 넘어가기까지의 시간
 const SELECT_DELAY = 520
 
-function SurveyQuestion({
-  question,
-  options,
-  onSelect,
-  onUndo,
-  canUndo = true,
-  vertical = false,
-  hint,
-}) {
+function SurveyQuestion({ question, options, value, onSelect, onUndo, canUndo = true, hint }) {
   const [selected, setSelected] = useState(null)
 
   useEffect(() => {
@@ -33,13 +24,13 @@ function SurveyQuestion({
     <section className={survey}>
       <h2 className={questionStyle}>{question}</h2>
 
-      <ul className={vertical ? `${optionsStyle} ${optionsVertical}` : optionsStyle}>
+      <ul className={optionsStyle} data-count={options.length}>
         {options.map((item) => (
           <li key={item.value}>
             <button
               type="button"
               className={option}
-              aria-pressed={selected === item.value}
+              aria-pressed={(selected ?? value) === item.value}
               onClick={() => {
                 if (selected === null) setSelected(item.value)
               }}
@@ -52,7 +43,7 @@ function SurveyQuestion({
 
       {canUndo && (
         <button type="button" className={undoButton} onClick={onUndo}>
-          Back to previous question
+          이전 답 되돌리기
         </button>
       )}
 

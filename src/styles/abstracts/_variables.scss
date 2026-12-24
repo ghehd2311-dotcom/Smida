@@ -17,6 +17,7 @@ $radius-lg: 12px;
 
 // Breakpoints
 $mobile: 480px;
+$header-mobile: 640px; // 헤더가 메뉴 버튼 배치로 바뀌는 폭
 $tablet: 768px;
 $desktop: 1024px;
 
@@ -39,9 +40,6 @@ $font-family-base:
   'Segoe UI',
   sans-serif;
 
-// 설문 페이지: 영어 알파벳은 Caveat, 그 외(한글·숫자·기호·공백)는 Noto Serif KR
-// (index.html에서 Caveat를 알파벳만 받아오므로 나머지 글자는 자동으로 다음 폰트로 넘어감)
-$font-family-survey: 'Caveat', 'Noto Serif KR', serif;
 $font-family-en: 'Proza Libre', Optima, Candara, sans-serif;
 
 // ========================
