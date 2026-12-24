@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { scentDetails } from '@/constants/scentDetails'
 import styles from './Detail.module.scss'
@@ -6,6 +7,30 @@ function Detail() {
   // 주소 /detail/citrus 에서 'citrus' 를 꺼내 그 향의 정보를 찾음
   const { scentName } = useParams()
   const scent = Object.hasOwn(scentDetails, scentName) ? scentDetails[scentName] : undefined
+
+  // 공유하기 버튼: 주소 복사 결과 ('' | 'done' | 'fail'). 2초 뒤 원래 문구로 돌아감
+  const [copyState, setCopyState] = useState('')
+
+  useEffect(() => {
+    if (!copyState) return
+    const timer = setTimeout(() => setCopyState(''), 2000)
+    return () => clearTimeout(timer)
+  }, [copyState])
+
+  async function copyAddress() {
+    try {
+      await navigator.clipboard.writeText(window.location.href)
+      setCopyState('done')
+    } catch {
+      setCopyState('fail')
+    }
+  }
+
+  const copyLabel = {
+    '': '내 답변 공유하기',
+    done: '주소를 복사했어요',
+    fail: '복사하지 못했어요',
+  }[copyState]
 
   if (!scent) {
     return (
@@ -18,11 +43,17 @@ function Detail() {
 
   // 향마다 다른 배경색을 CSS 변수로 넘김
   const [base, warm, light, shade] = scent.colors
-  const colorVars = { '--t0': base, '--t1': warm, '--t2': light, '--t3': shade }
+  const colorVars = {
+    '--t0': base,
+    '--t1': warm,
+    '--t2': light,
+    '--t3': shade,
+    '--note-color': scent.noteColor,
+  }
 
   return (
     <article className={styles.detail} style={colorVars}>
-      {/* 대표 화면: 사진 4장 사이, 의자 뒤에 큰 영어 계열 이름. 아래에 제목과 설명 */}
+      {/* 대표 화면: 사진 4장 사이, 의자 뒤에 큰 영어 계열 이름 */}
       <section className={styles.hero}>
         <img className={styles.right} src={scent.hero.right} alt="" />
         <img className={styles.left} src={scent.hero.left} alt="" />
@@ -31,22 +62,17 @@ function Detail() {
         </p>
         <img className={styles.stool} src={scent.hero.stool} alt={scent.hero.stoolAlt} />
         <img className={styles.near} src={scent.hero.near} alt="" />
-        <div className={styles.say}>
-          <h1 className={styles.title}>{scent.title}</h1>
-          <p className={styles.description}>{scent.description}</p>
-        </div>
       </section>
 
-      {/* 향 소개: 가운데 정렬 머리말·제목·설명, 아래 지표 4칸 */}
+      {/* 향 소개: 머리말, 페이지 제목(h1), 질문, 설명, 아래 지표 4칸 */}
       <section className={styles.intro}>
-        <p className={styles.introLabel} style={{ color: scent.intro.labelColor }}>
-          {scent.intro.label}
+        <p className={styles.introLabel}>
+          <span lang="en">{scent.english}</span>
+          <span aria-hidden="true">/</span>
+          <span>{scent.intro.label}</span>
         </p>
-        <h2 className={styles.introTitle}>
-          {scent.intro.title.before}
-          <mark style={{ '--mark-color': scent.noteColor }}>{scent.intro.title.highlight}</mark>
-          {scent.intro.title.after}
-        </h2>
+        <h1 className={styles.introTitle}>{scent.title}</h1>
+        <p className={styles.introQuestion}>{scent.intro.question}</p>
         <p className={styles.introText}>
           {scent.intro.lines.map((line) => (
             <span key={line}>{line}</span>
@@ -62,90 +88,114 @@ function Detail() {
         </dl>
       </section>
 
-      {/* 향의 구성: 톱 · 하트 · 베이스 노트. 뒤로 갈수록 색 막대가 옅어짐 */}
-      <section className={styles.section}>
-        <h2 className={styles.sectionTitle}>향의 구성</h2>
-        <div className={styles.noteSteps} style={{ '--note-color': scent.noteColor }}>
-          {scent.noteSteps.map((step) => (
-            <div key={step.stage}>
-              <i aria-hidden="true" />
-              <p className={styles.stage}>{step.stage}</p>
-              <h3>{step.notes}</h3>
-              <p>{step.text}</p>
-            </div>
-          ))}
+      {/* 거실 사진: 가운데 제목, 화면 폭 가득 사진(번호 표시), 아래 어울리는 색 띠 */}
+      <section className={styles.living}>
+        <h2 className={styles.livingTitle}>{scent.living.title}</h2>
+        <div className={styles.livingPhoto}>
+          <div className={styles.livingFrame}>
+            <img src={scent.living.image} alt={scent.living.alt} />
+            {scent.living.spots.map((spot) => (
+              <span
+                key={spot.no}
+                className={styles.spot}
+                style={{ left: `${spot.x}%`, top: `${spot.y}%` }}
+                title={spot.name}
+              >
+                {spot.no}
+              </span>
+            ))}
+          </div>
         </div>
+        <ul className={styles.palette} aria-label="어울리는 색">
+          {scent.living.palette.map((swatch) => (
+            <li
+              key={swatch.name}
+              className={swatch.dark ? styles.paletteDark : undefined}
+              style={{ background: swatch.color }}
+            >
+              {swatch.name}
+            </li>
+          ))}
+        </ul>
       </section>
 
-      {/* 이런 순간에 어울려요(왼쪽) / 사용 팁(오른쪽) */}
-      <section className={`${styles.section} ${styles.moments}`}>
+      {/* 가구 추천: 거실 사진 속 가구 3개 */}
+      <section className={styles.furniture}>
+        <p className={styles.tag}>
+          <span>가구 추천</span>
+          <span aria-hidden="true">/</span>
+          <span>{scent.furniture.room}</span>
+        </p>
+        <h2 className={styles.furnitureTitle}>{scent.furniture.title}</h2>
+        <ul className={styles.furnitureList}>
+          {scent.furniture.items.map((item) => (
+            <li key={item.no}>
+              <div className={styles.furniturePhoto}>
+                <img src={item.image} alt={item.name} />
+                <span>{item.no}</span>
+              </div>
+              <h3>{item.name}</h3>
+              <p>{item.text}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* 향의 구성: 왼쪽 제목, 오른쪽 첫 향 · 중간 향 · 잔향. 뒤로 갈수록 왼쪽 띠가 옅어짐 */}
+      <section className={styles.notes}>
+        <div>
+          <p className={styles.tag}>
+            <span>향의 구성</span>
+          </p>
+          <h2 className={styles.notesTitle}>{scent.notesTitle}</h2>
+        </div>
+        <ul className={styles.noteSteps}>
+          {scent.noteSteps.map((step) => (
+            <li key={step.stage}>
+              <p className={styles.stage}>
+                {step.stage}
+                <span aria-hidden="true">/</span>
+                {step.time}
+              </p>
+              <div>
+                <h3>{step.notes}</h3>
+                <p>{step.text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* 이런 순간에 어울려요(왼쪽) / 은은하게 즐기는 팁(오른쪽) */}
+      <section className={styles.moments}>
         <div>
           <h3>이런 순간에 어울려요</h3>
-          <ul>
-            {scent.moments.map((moment) => (
-              <li key={moment}>{moment}</li>
-            ))}
-          </ul>
+          <p>{scent.moment}</p>
         </div>
         <div>
-          <h3>사용 팁</h3>
+          <h3>은은하게 즐기는 팁</h3>
           <p>{scent.tip}</p>
         </div>
       </section>
 
-      {/* 공간 스타일링: 방 사진 카드 3장 */}
-      <section className={styles.section}>
-        <div className={styles.sectionHead}>
-          <p className={styles.label}>공간 스타일링</p>
-          <h2 className={styles.sectionTitle}>{scent.styling.title}</h2>
-          <p className={styles.sectionText}>{scent.styling.text}</p>
-        </div>
-        <ul className={styles.cards}>
-          {scent.styling.rooms.map((room) => (
-            <li key={room.name}>
-              <div className={styles.photo}>
-                <img src={room.image} alt={room.name} />
-              </div>
-              <div className={styles.cardBody}>
-                <h3>{room.name}</h3>
-                <p>{room.text}</p>
-                <div className={styles.swatches} aria-hidden="true">
-                  {room.colors.map((color) => (
-                    <i key={color} style={{ background: color }} />
-                  ))}
-                </div>
-                <p className={styles.cardNote}>배치 팁. {room.tip}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
+      {/* 아래 버튼 줄: 추천 결과(/list)로 돌아가기 / 주소 복사 */}
+      <div className={styles.actions}>
+        <Link to="/list" className={styles.back}>
+          ← 추천 결과로 돌아가기
+        </Link>
+        <button type="button" className={styles.share} onClick={copyAddress} aria-live="polite">
+          {copyLabel}
+          {/* 링크(사슬) 모양 아이콘: 복사 안내 문구가 떠 있을 때는 숨김 */}
+          {!copyState && (
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
+          )}
+        </button>
+      </div>
 
-      {/* 가구 추천: 가구 카드 4장 */}
-      <section className={styles.section}>
-        <div className={styles.sectionHead}>
-          <p className={styles.label}>가구 추천</p>
-          <h2 className={styles.sectionTitle}>{scent.furniture.title}</h2>
-          <p className={styles.sectionText}>{scent.furniture.text}</p>
-        </div>
-        <ul className={`${styles.cards} ${styles.furniture}`}>
-          {scent.furniture.items.map((item) => (
-            <li key={item.name}>
-              <div className={`${styles.photo} ${styles.object}`}>
-                <img src={item.image} alt={item.name} />
-              </div>
-              <div className={styles.cardBody}>
-                <p className={styles.cardNote}>{item.type}</p>
-                <h3>{item.name}</h3>
-                <p className={styles.cardNote}>{item.material}</p>
-                <div className={styles.price}>
-                  <span>가격 미정</span>
-                </div>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <p className={styles.footnote}>상품·적합도는 예시</p>
     </article>
   )
 }
