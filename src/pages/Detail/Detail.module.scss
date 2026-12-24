@@ -159,6 +159,99 @@
   top: calc(100% - 406 * var(--z));
 }
 
+// ── 사진이 동동 떠 있는 움직임 ──
+// 좌우: 약 15초에 한 번 왕복 (스툴은 절반만). 위아래: 약 9초에 한 번 (스툴 · 앞쪽 잎만)
+// 시안보다 1.4배 빠르게 맞춤
+// --ax / --ay: 움직이는 폭, --sx / --sy: 화면 가장자리에 빈틈이 보이지 않도록 미리 밀어 두는 양
+@property --fx {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --fy {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes floatX {
+  from {
+    --fx: calc(var(--ax) * -1);
+  }
+
+  to {
+    --fx: var(--ax);
+  }
+}
+
+@keyframes floatY {
+  from {
+    --fy: calc(var(--ay) * -1);
+  }
+
+  to {
+    --fy: var(--ay);
+  }
+}
+
+.right,
+.left,
+.stool,
+.near {
+  --ax: calc(7 * var(--z));
+  --ay: 0px;
+  --sx: 0px;
+  --sy: 0px;
+
+  translate: calc(var(--fx) + var(--sx)) calc(var(--fy) + var(--sy));
+  animation:
+    floatX 7.33s ease-in-out infinite alternate,
+    floatY 4.4s ease-in-out infinite alternate;
+}
+
+// 사진마다 박자를 다르게 (시안의 시작 위치)
+.right {
+  --sx: var(--ax);
+
+  animation-delay: -3.67s, 0s;
+}
+
+.left {
+  --sx: calc(var(--ax) * -1);
+
+  animation-delay: -8.33s, 0s;
+}
+
+.stool {
+  --ax: calc(3.5 * var(--z));
+  --ay: calc(11 * var(--z));
+
+  animation-delay:
+    -13s,
+    -6.96s;
+}
+
+.near {
+  --ay: calc(5 * var(--z));
+  --sx: var(--ax);
+  --sy: var(--ay);
+
+  animation-delay:
+    -3s,
+    -0.55s;
+}
+
+// 움직임 줄이기 설정을 켠 사용자에게는 멈춰 있게
+@media (prefers-reduced-motion: reduce) {
+  .right,
+  .left,
+  .stool,
+  .near {
+    animation: none;
+  }
+}
+
 // 의자와 앞쪽 잎은 큰 영어 글자보다 앞에 보이게
 .stool,
 .near {
