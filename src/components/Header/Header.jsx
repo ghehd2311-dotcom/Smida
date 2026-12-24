@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, NavLink, matchPath, useLocation } from 'react-router'
+import { Link, NavLink, matchPath, useLocation, useNavigate } from 'react-router'
 
 import useTheme from '@/hooks/useTheme'
 import styles from './Header.module.scss'
@@ -12,9 +12,32 @@ const MENU = [
   { label: '향 계열 안내', to: '/detail/citrus', match: '/detail/*' },
 ]
 
+// 낮/밤 전환: 점 하나와 글자. 글자는 누르면 바뀔 모드
+function ThemeButton({ isDark, onClick, className }) {
+  return (
+    <button
+      type="button"
+      className={`${styles.theme} ${isDark ? styles.dark : ''} ${className}`}
+      aria-label={isDark ? '낮 모드로 바꾸기' : '밤 모드로 바꾸기'}
+      onClick={onClick}
+    >
+      <i className={styles.dot} aria-hidden="true" />
+      <span className={styles.words} aria-hidden="true">
+        <b>
+          밤<span className={styles.mode}> 모드</span>
+        </b>
+        <b>
+          낮<span className={styles.mode}> 모드</span>
+        </b>
+      </span>
+    </button>
+  )
+}
+
 function Header({ answered = 0, total = 8 }) {
   const [isOpen, setIsOpen] = useState(false)
   const { pathname } = useLocation()
+  const navigate = useNavigate()
   const { theme, toggleTheme } = useTheme()
   const isDark = theme === 'dark'
 
@@ -22,12 +45,37 @@ function Header({ answered = 0, total = 8 }) {
     setIsOpen(false)
   }
 
+  // 다 답했으면 추천 결과로, 아니면 다음 문항으로
+  function handleCountClick() {
+    closeMenu()
+
+    if (answered === total) {
+      navigate('/list')
+      return
+    }
+
+    navigate('/', { state: { toSurvey: true }, replace: pathname === '/' })
+  }
+
   return (
     <header className={`${styles.header} ${isOpen ? styles.open : ''}`}>
       <div className={styles.container}>
-        <Link to="/" className={styles.logo} aria-label="SMIDA 처음으로" onClick={closeMenu}>
-          SMIDA
-        </Link>
+        <button
+          type="button"
+          className={styles.menuButton}
+          aria-expanded={isOpen}
+          aria-controls="main-menu"
+          onClick={() => setIsOpen((open) => !open)}
+        >
+          {isOpen ? '닫기' : '메뉴'}
+        </button>
+
+        <div className={styles.left}>
+          <Link to="/" className={styles.logo} aria-label="SMIDA 처음으로" onClick={closeMenu}>
+            SMIDA
+          </Link>
+          <ThemeButton isDark={isDark} onClick={toggleTheme} className={styles.desktopOnly} />
+        </div>
 
         <div className={styles.right}>
           <nav id="main-menu" className={styles.nav} aria-label="주요 메뉴">
@@ -45,32 +93,28 @@ function Header({ answered = 0, total = 8 }) {
                 {label}
               </NavLink>
             ))}
+            <ThemeButton isDark={isDark} onClick={toggleTheme} className={styles.mobileOnly} />
           </nav>
 
-          <span className={`${styles.count} ${answered === total ? styles.full : ''}`}>
-            답변 {answered} / {total}
-          </span>
-
           <button
             type="button"
-            className={styles.theme}
-            aria-pressed={isDark}
-            onClick={toggleTheme}
+            className={`${styles.count} ${answered === total ? styles.full : ''}`}
+            aria-label={`답변 ${answered} / ${total}`}
+            title={answered === total ? '추천 결과 보기' : '다음 질문으로 이동'}
+            onClick={handleCountClick}
           >
-            {isDark ? '라이트' : '다크'}
-          </button>
-
-          <button
-            type="button"
-            className={styles.menuButton}
-            aria-expanded={isOpen}
-            aria-controls="main-menu"
-            onClick={() => setIsOpen((open) => !open)}
-          >
-            {isOpen ? '닫기' : '메뉴'}
+            <span className={styles.countWord}>답변&nbsp;</span>
+            {answered} / {total}
           </button>
         </div>
       </div>
+      {pathname === '/' && (
+        <div
+          className={styles.progress}
+          style={{ transform: `scaleX(${answered / total})` }}
+          aria-hidden="true"
+        />
+      )}
     </header>
   )
 }

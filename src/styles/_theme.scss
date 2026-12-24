@@ -1,5 +1,18 @@
 @use './abstracts/variables' as v;
 
+// 낮/밤 전환 때 색이 서서히 바뀌도록 색 변수로 등록
+$switch-colors:
+  color-page-bg, color-page-text, color-header-bg, color-bg, color-glow-a, color-glow-b,
+  color-glow-c, color-ink, color-soft;
+
+@each $name in $switch-colors {
+  @property --#{$name} {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: transparent;
+  }
+}
+
 // 라이트/다크 테마 색상. 다크 전환은 <html data-theme="dark"> 로 동작합니다.
 :root {
   color-scheme: light;
@@ -64,7 +77,23 @@
   --cursor-rim: rgba(255, 255, 255, 0.8);
 }
 
-@media (max-width: v.$tablet) {
+// 전환 버튼을 누른 직후에만 적용
+@media (prefers-reduced-motion: no-preference) {
+  :root.theme-switching {
+    transition:
+      --color-page-bg 1s,
+      --color-page-text 1s,
+      --color-header-bg 1s,
+      --color-bg 1s,
+      --color-glow-a 1s,
+      --color-glow-b 1s,
+      --color-glow-c 1s,
+      --color-ink 1s,
+      --color-soft 1s;
+  }
+}
+
+@media (max-width: v.$header-mobile) {
   :root {
     --header-height: 58px;
   }

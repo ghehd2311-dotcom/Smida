@@ -35,30 +35,24 @@ $survey-mobile: 560px;
 
 .question {
   @include fade-up(0.25s);
+  max-width: 17em;
   color: var(--color-ink);
   font-size: clamp(25px, 2.8vw, 42px);
   font-weight: v.$font-weight-regular;
   line-height: 1.32;
-  min-height: 2.64em; // 항상 2줄 높이 (line-height 1.32 × 2)
+  letter-spacing: -0.045em;
   text-align: center;
-  white-space: pre-line;
+  text-wrap: balance;
   word-break: keep-all;
-
-  // 모바일: 글자를 줄이고, 줄바꿈 위치(\n) 대신 화면 폭에 맞춰 고르게 줄바꿈
-  @media (max-width: $survey-mobile) {
-    font-size: 20px;
-    white-space: normal;
-    text-wrap: balance;
-  }
 }
 
 .options {
   @include fade-up(0.45s);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px 24px; // 위아래 16px, 좌우 24px
+  gap: 10px;
   width: 100%;
-  max-width: 634px; // 선택지 305px × 2 + 좌우 간격 24px
+  max-width: 620px;
   margin-top: clamp(26px, 5vh, 48px);
   list-style: none;
 
@@ -71,7 +65,7 @@ $survey-mobile: 560px;
 }
 
 // 선택지가 3개인 강도 문항: 한 줄에 하나씩
-.optionsVertical {
+.options[data-count='3'] {
   grid-template-columns: minmax(0, 1fr);
   max-width: 440px;
 }
@@ -89,6 +83,7 @@ $survey-mobile: 560px;
   color: var(--color-ink);
   font-size: 17px;
   text-align: center;
+  text-wrap: balance;
   word-break: keep-all;
   transition:
     background-color 0.45s,
@@ -125,7 +120,7 @@ $survey-mobile: 560px;
   border: none;
   background: none;
   color: var(--color-soft);
-  font-size: 20px;
+  font-size: 15px;
   text-decoration: underline;
   text-decoration-color: var(--color-line);
   text-underline-offset: 6px;
@@ -143,4 +138,76 @@ $survey-mobile: 560px;
   margin-top: 20px;
   color: var(--color-soft);
   font-size: 15px;
+}
+
+// ── 반응형 ──
+.options[data-count='6'] .option {
+  @media (max-width: $survey-mobile) {
+    min-height: 47px;
+  }
+}
+
+@media (max-width: $survey-mobile) and (max-height: 700px) {
+  .options[data-count='6'] {
+    gap: 5px;
+    margin-top: 14px;
+
+    .option {
+      min-height: 44px;
+      font-size: 15px;
+    }
+  }
+
+  .hint {
+    margin-top: 10px;
+  }
+}
+
+// 태블릿 세로: 글자를 키움
+@media (min-width: 600px) and (max-width: 1100px) and (orientation: portrait) {
+  .question {
+    font-size: 48px;
+  }
+
+  .options {
+    max-width: 660px;
+  }
+
+  .options .option {
+    min-height: 78px;
+    font-size: 20px;
+  }
+
+  .hint {
+    font-size: 19px;
+  }
+}
+
+// 폰 가로: 겹치지 않게 줄임
+@media (max-height: 480px) {
+  .question {
+    font-size: 26px;
+  }
+
+  .options,
+  .options[data-count='3'] {
+    gap: 6px;
+    max-width: min(600px, 74vw);
+    margin-top: 14px;
+  }
+
+  .options[data-count='3'],
+  .options[data-count='6'] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .options .option {
+    min-height: 46px;
+    padding: 6px 10px;
+    font-size: 15px;
+  }
+
+  .hint {
+    margin-top: 10px;
+  }
 }

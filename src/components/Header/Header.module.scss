@@ -43,9 +43,14 @@
   text-decoration: none;
 }
 
+.left,
 .right {
   display: flex;
   align-items: center;
+}
+
+.left {
+  gap: 6px;
 }
 
 .nav {
@@ -57,6 +62,9 @@
 .navItem,
 .theme,
 .menuButton {
+  display: inline-flex;
+  align-items: center;
+
   min-height: 44px;
   padding: 0 12px;
   border: 0;
@@ -67,24 +75,21 @@
   text-decoration: none;
   cursor: pointer;
 
-  display: inline-flex;
-  align-items: center;
-
-  &:focus-visible {
-    outline: 2px solid var(--color-ink);
-    outline-offset: 4px;
-  }
-
   @media (hover: hover) {
-    &:hover:not(:disabled) {
+    &:hover {
       color: var(--color-ink);
     }
   }
 }
 
-.navItem:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
+.navItem,
+.theme,
+.menuButton,
+.count {
+  &:focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 4px;
+  }
 }
 
 .active {
@@ -92,6 +97,68 @@
   font-weight: v.$font-weight-bold;
 }
 
+// ── 낮/밤 전환 버튼 ──
+.theme {
+  gap: 8px;
+  min-width: 44px;
+  color: var(--color-ink);
+
+  @media (hover: hover) {
+    &:hover .dot {
+      transform: scale(1.35);
+    }
+  }
+}
+
+.dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: currentColor;
+  transition: transform 0.45s cubic-bezier(0.3, 0, 0.2, 1);
+}
+
+// 두 글자를 겹쳐 두고 위아래로 밀어 바꿈
+.words {
+  display: grid;
+  height: 1.5em;
+  line-height: 1.5em;
+  overflow: hidden;
+  text-align: left;
+
+  b {
+    grid-area: 1 / 1;
+    font-weight: inherit;
+    transition: transform 0.6s cubic-bezier(0.3, 0, 0.2, 1);
+  }
+
+  b:last-child {
+    transform: translateY(110%);
+  }
+}
+
+.dark .words {
+  b:first-child {
+    transform: translateY(-110%);
+  }
+
+  b:last-child {
+    transform: none;
+  }
+}
+
+.mode,
+.theme.mobileOnly,
+.menuButton {
+  display: none;
+}
+
+.menuButton {
+  color: var(--color-ink);
+}
+
+// ── 답변 숫자 ──
 .count {
   display: inline-flex;
   align-items: center;
@@ -107,10 +174,15 @@
   font-variant-numeric: tabular-nums;
   color: var(--color-ink);
   white-space: nowrap;
+  cursor: pointer;
 
   transition:
     background-color 0.5s,
     color 0.5s;
+
+  @media (max-height: 480px) {
+    min-height: 32px;
+  }
 }
 
 .full {
@@ -118,19 +190,48 @@
   color: var(--color-on);
 }
 
-.theme {
-  margin-left: v.$spacing-xs;
+// ── 진행 막대 ──
+.progress {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: var(--color-ink);
+  transform-origin: left;
+  transition: transform 1.6s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.menuButton {
-  display: none;
-  padding-right: 0;
-  color: var(--color-ink);
-}
+// ── 좁은 화면: 왼쪽 메뉴, 가운데 로고, 오른쪽 답변 숫자. 낮/밤 전환은 메뉴 맨 아래 ──
+@media (max-width: v.$header-mobile) {
+  .container {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 0;
+  }
 
-@include m.tablet {
   .menuButton {
     display: inline-flex;
+    justify-self: start;
+    padding: 0 12px 0 0;
+  }
+
+  .right {
+    justify-self: end;
+  }
+
+  .count {
+    margin-left: 0;
+    padding: 0 12px;
+  }
+
+  .countWord,
+  .theme.desktopOnly {
+    display: none;
+  }
+
+  .mode {
+    display: inline;
   }
 
   .nav {
@@ -153,14 +254,27 @@
     display: flex;
   }
 
-  .navItem {
+  .navItem,
+  .theme.mobileOnly {
+    display: flex;
     min-height: 50px;
     padding: 0;
-    border-bottom: 1px solid var(--color-line);
     font-size: 17px;
+  }
 
-    &:last-child {
-      border-bottom: 0;
-    }
+  .navItem {
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .theme.mobileOnly {
+    color: var(--color-soft);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot,
+  .words b,
+  .progress {
+    transition: none;
   }
 }
