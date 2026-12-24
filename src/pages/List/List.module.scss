@@ -54,6 +54,29 @@ $info-height: 160px;
   font-size: 14px;
 }
 
+.retake {
+  min-height: 48px;
+  margin-top: 20px;
+  padding: 0 20px;
+  border: 1px solid $ink;
+  border-radius: 2px;
+  background: none;
+  color: $ink;
+  white-space: nowrap;
+
+  &:focus-visible {
+    outline: 2px solid $ink;
+    outline-offset: 4px;
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      background-color: $ink;
+      color: #f6f5f2;
+    }
+  }
+}
+
 .grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

@@ -1,4 +1,4 @@
-import { Link } from 'react-router'
+import { Link, useNavigate, useOutletContext } from 'react-router'
 import { getMatches, getRanking, loadAnswers } from '@/utils/surveyResult'
 import styles from './List.module.scss'
 import calla from '@/assets/scents/calla.webp'
@@ -85,7 +85,15 @@ function getSortedScents(answers) {
 }
 
 function List() {
-  const sortedScents = getSortedScents(loadAnswers())
+  const { resetAnswers } = useOutletContext()
+  const navigate = useNavigate()
+  const answers = loadAnswers()
+  const sortedScents = getSortedScents(answers)
+
+  function handleRetake() {
+    resetAnswers()
+    navigate('/')
+  }
 
   return (
     <section className={styles.list}>
@@ -93,6 +101,11 @@ function List() {
         <p className={styles.eyebrow}>추천 결과</p>
         <h1 className={styles.heading}>당신에게 스며 있던 향기</h1>
         <p className={styles.note}>적합도 %는 환산 예시</p>
+        {answers && (
+          <button type="button" className={styles.retake} onClick={handleRetake}>
+            다시 설문하기
+          </button>
+        )}
       </header>
 
       <ul className={styles.grid}>

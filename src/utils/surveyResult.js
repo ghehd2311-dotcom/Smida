@@ -14,6 +14,11 @@ export function loadAnswers() {
   return JSON.parse(sessionStorage.getItem(STORAGE_KEY))
 }
 
+// 저장된 답변 지우기 (다시 설문하기, 또는 되돌려서 미완성이 된 경우)
+export function clearAnswers() {
+  sessionStorage.removeItem(STORAGE_KEY)
+}
+
 // 각 문항에서 고른 보기 객체 찾기
 function getPickedOptions(answers) {
   return surveyQuestions.map((q, i) => q.options.find((option) => option.value === answers[i]))
