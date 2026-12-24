@@ -7,7 +7,7 @@ import Hero from '@/components/Hero/Hero'
 import SurveyQuestion from '@/components/SurveyQuestion/SurveyQuestion'
 import { surveyQuestions } from '@/constants/surveyQuestions'
 import useSurveyScroll from '@/hooks/useSurveyScroll'
-import { saveAnswers } from '@/utils/surveyResult'
+import { clearAnswers, saveAnswers } from '@/utils/surveyResult'
 import { container, stage, panel as panelStyle, active } from './Home.module.scss'
 
 const TOTAL = surveyQuestions.length
@@ -63,6 +63,10 @@ function Home() {
   function updateAnswers(nextAnswers) {
     answersRef.current = nextAnswers
     setAnswers(nextAnswers)
+
+    // 저장값은 다 답한 상태만 남깁니다
+    if (nextAnswers.includes(null)) clearAnswers()
+    else saveAnswers(nextAnswers)
   }
 
   function handleSelect(index, value) {
@@ -72,7 +76,6 @@ function Home() {
     updateAnswers(nextAnswers)
 
     const complete = !nextAnswers.includes(null)
-    if (complete) saveAnswers(nextAnswers)
 
     const isLast = index === TOTAL - 1
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
