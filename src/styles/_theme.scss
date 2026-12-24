@@ -24,6 +24,16 @@
   --color-plate: rgba(255, 255, 255, 0.4);
   --color-on: #f6f5f2;
   --grain-opacity: 0.62;
+
+  // 첫 화면 시작 안내 (글자 빛, 라인, 원형 커서)
+  --sheen-rgb: 255, 255, 255;
+  --sheen-alpha: 0.46;
+  --color-cue: var(--color-ink);
+  --color-drop: var(--color-soft);
+  --cursor-glass: rgba(255, 255, 255, 0.3);
+  --cursor-glass-strong: rgba(255, 255, 255, 0.58);
+  --cursor-shadow: rgba(27, 26, 28, 0.2);
+  --cursor-rim: rgba(255, 255, 255, 0.95);
 }
 
 :root[data-theme='dark'] {
@@ -44,6 +54,14 @@
   --color-plate: rgba(20, 20, 21, 0.42);
   --color-on: #1b1a1c;
   --grain-opacity: 0.5;
+
+  --sheen-alpha: 0.9;
+  --color-cue: var(--color-soft);
+  --color-drop: #6b6a68;
+  --cursor-glass: rgba(70, 70, 74, 0.42);
+  --cursor-glass-strong: rgba(150, 150, 155, 0.46);
+  --cursor-shadow: rgba(0, 0, 0, 0.45);
+  --cursor-rim: rgba(255, 255, 255, 0.8);
 }
 
 @media (max-width: v.$tablet) {
