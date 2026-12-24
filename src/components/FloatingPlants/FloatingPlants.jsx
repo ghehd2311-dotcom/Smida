@@ -13,6 +13,7 @@ import birch from '@/assets/scents/birch.webp'
 import peach from '@/assets/scents/peach.webp'
 import rosemary from '@/assets/scents/rosemary.webp'
 import { scenes } from '@/constants/scenes'
+import { getSceneSize } from '@/utils/sceneSize'
 import styles from './FloatingPlants.module.scss'
 
 const IMAGES = {
@@ -46,20 +47,20 @@ function FloatingPlants({ motionRef }) {
     const start = performance.now()
     let view = null
     let frameId = 0
+    // 꿀벌이 읽는 식물 위치
+    const spots = PLANTS.map(({ k, data }) => ({
+      k,
+      name: data[0],
+      visible: false,
+      cx: 0,
+      cy: 0,
+      size: 0,
+    }))
+    motionRef.current.plants = spots
 
     function measure() {
-      const width = window.innerWidth
-      const height = window.innerHeight
-      const headerHeight = parseFloat(
-        getComputedStyle(document.documentElement).getPropertyValue('--header-height'),
-      )
-      const tall = width / height < 0.85
-      let unit = Math.sqrt(width * height)
-
-      if (height < 480) unit *= 0.72
-      else if (tall && width < 600 && height < 700) unit *= 0.64
-
-      view = { width, height, headerHeight, tall, unit }
+      view = getSceneSize()
+      const { tall, unit } = view
 
       PLANTS.forEach(({ data }, i) => {
         images[i].style.width = `${(tall ? data[8] : data[3]) * unit}px`
@@ -79,6 +80,7 @@ function FloatingPlants({ motionRef }) {
 
         if (Math.abs(offset) > 1.6) {
           image.style.visibility = 'hidden'
+          spots[i].visible = false
           return
         }
 
@@ -105,6 +107,8 @@ function FloatingPlants({ motionRef }) {
           sway * Math.sin(time * 0.27 + phase) * 4.5 +
           offset * -16 +
           sway * vel * 3 * (phase % 2 < 1 ? 1 : -1)
+
+        Object.assign(spots[i], { visible: true, cx: x + side / 2, cy: y + side / 2, size: side })
 
         image.style.visibility = 'visible'
         image.style.opacity = intro

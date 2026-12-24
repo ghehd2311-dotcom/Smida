@@ -22,12 +22,14 @@ function SurveyQuestion({
 }) {
   return (
     <section className={survey} data-active={active}>
-      <p className={numberStyle}>
+      <p className={numberStyle} data-bee-avoid>
         {number} / {total}
       </p>
-      <h2 className={questionStyle}>{question}</h2>
+      <h2 className={questionStyle} data-bee-avoid>
+        {question}
+      </h2>
 
-      <ul className={optionsStyle} data-count={options.length}>
+      <ul className={optionsStyle} data-count={options.length} data-bee-avoid>
         {options.map((item) => (
           <li key={item.value}>
             <button

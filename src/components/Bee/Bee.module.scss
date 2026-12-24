@@ -1,0 +1,18 @@
+// 식물과 가장자리 흐림 위, 글 아래
+.bee {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  visibility: hidden;
+  pointer-events: none;
+  background: url('@/assets/images/bee.webp') 0 0 / 400% 100%; // 날갯짓 4장
+  will-change: transform;
+  animation: wing 0.15s steps(4) infinite;
+}
+
+@keyframes wing {
+  to {
+    background-position: 133.333% 0;
+  }
+}

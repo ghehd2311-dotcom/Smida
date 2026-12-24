@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { useLocation, useNavigate, useOutletContext } from 'react-router'
 import Backdrop from '@/components/Backdrop/Backdrop'
+import Bee from '@/components/Bee/Bee'
 import FloatingPlants from '@/components/FloatingPlants/FloatingPlants'
 import Hero from '@/components/Hero/Hero'
 import SurveyQuestion from '@/components/SurveyQuestion/SurveyQuestion'
@@ -148,6 +149,7 @@ function Home() {
 
       <FloatingPlants motionRef={motionRef} />
       <Backdrop motionRef={motionRef} />
+      <Bee motionRef={motionRef} />
     </div>
   )
 }
