@@ -40,6 +40,7 @@ function useSurveyScroll(panelCount, onPanelChange) {
     max: 0,
     auto: null,
     idle: 0,
+    plants: [], // FloatingPlants 가 채움
   })
   const [panel, setPanel] = useState(-1)
 

@@ -17,6 +17,7 @@ function useStartCursor(sectionRef, cueRef, cursorRef, textRef) {
           Math.max(window.innerHeight * 0.64, textRef.current.getBoundingClientRect().bottom + 24)
 
       section.classList.toggle(styles.aiming, active)
+      section.toggleAttribute('data-aiming', active)
       if (active) cursor.style.transform = `translate3d(${pointer.x}px, ${pointer.y}px, 0)`
     }
 
@@ -63,17 +64,19 @@ function Hero({ active, onStart }) {
   return (
     <section ref={sectionRef} className={styles.hero} data-active={active}>
       <div className={styles.content}>
-        <h1 className={styles.title}>
+        <h1 className={styles.title} data-bee-avoid>
           <span>당신에겐 어떤 향기가</span>
           <span>스며 있나요?</span>
         </h1>
-        <p ref={textRef} className={styles.description}>
+        <p ref={textRef} className={styles.description} data-bee-avoid>
           마음 가는 대로 고르다 보면, 나를 닮은 공간이 떠올라요.
         </p>
       </div>
 
       <button ref={cueRef} type="button" className={styles.cue} onClick={onStart}>
-        <span className={styles.sheen}>스크롤해서 내 향기 찾기</span>
+        <span className={styles.sheen} data-bee-guide>
+          스크롤해서 내 향기 찾기
+        </span>
       </button>
 
       <div ref={cursorRef} className={styles.cursor} aria-hidden="true">
