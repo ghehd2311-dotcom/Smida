@@ -81,7 +81,7 @@ $narrow: 560px; // 카드가 1열이 되는 폭 (시안 기준)
 .answer {
   padding: 4px 12px;
   border: 1px solid var(--color-line);
-  border-radius: 2px;
+  border-radius: v.$radius-md;
   background: var(--color-plate);
 }
 
@@ -101,23 +101,19 @@ $narrow: 560px; // 카드가 1열이 되는 폭 (시안 기준)
 }
 
 .retake {
+  min-height: 48px;
+  padding: 0 20px;
+  border: 1px solid var(--color-ink);
+  border-radius: v.$radius-md;
+  color: var(--color-ink);
+  cursor: pointer;
   background: none;
   white-space: nowrap;
-  cursor: pointer;
 
   &:focus-visible {
     outline: 2px solid var(--color-ink);
     outline-offset: 4px;
   }
-}
-
-.retake {
-  min-height: 48px;
-  padding: 0 20px;
-  border: 1px solid var(--color-ink);
-  border-radius: 2px;
-  color: var(--color-ink);
-
   @media (hover: hover) {
     &:hover {
       background-color: var(--color-ink);

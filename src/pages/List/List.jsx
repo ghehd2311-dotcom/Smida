@@ -94,6 +94,7 @@ function List() {
       <header className={styles.header}>
         <div>
           <p className={styles.eyebrow}>추천 결과</p>
+          {intensity && <p className={styles.intensity}>어울리는 향의 세기 · {intensity}</p>}
           <h1 className={styles.heading}>당신에게 스며 있던 향기</h1>
           <ul className={styles.answers}>
             <li className={styles.answersLabel}>{isExample ? '예시 답변' : '내 답변'}</li>
@@ -103,7 +104,6 @@ function List() {
               </li>
             ))}
           </ul>
-          {intensity && <p className={styles.intensity}>어울리는 향의 세기 · {intensity}</p>}
         </div>
 
         <div className={styles.actions}>
