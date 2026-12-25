@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
 
-import peachImage from '@/assets/scents/peach.webp'
+import peachImage from '@/assets/images/peach.webp'
 import styles from './NotFound.module.scss'
 
 function NotFound() {

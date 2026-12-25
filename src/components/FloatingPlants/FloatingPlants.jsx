@@ -3,15 +3,15 @@ import { useEffect, useRef } from 'react'
 import birch2 from '@/assets/images/birch2.webp'
 import calla from '@/assets/images/calla.webp'
 import calla2 from '@/assets/images/calla2.webp'
-import cotton from '@/assets/images/cotton.webp'
+import cotton_minify from '@/assets/images/cotton_minify.webp'
 import cotton2 from '@/assets/images/cotton2.webp'
 import half from '@/assets/images/half.webp'
 import lemon from '@/assets/images/lemon.webp'
 import peach2 from '@/assets/images/peach2.webp'
 import rosemary2 from '@/assets/images/rosemary2.webp'
-import birch from '@/assets/scents/birch.webp'
-import peach from '@/assets/scents/peach.webp'
-import rosemary from '@/assets/scents/rosemary.webp'
+import birch from '@/assets/images/birch.webp'
+import peach from '@/assets/images/peach.webp'
+import rosemary from '@/assets/images/rosemary.webp'
 import { scenes } from '@/constants/scenes'
 import { getSceneSize } from '@/utils/sceneSize'
 import styles from './FloatingPlants.module.scss'
@@ -21,7 +21,7 @@ const IMAGES = {
   birch2,
   calla,
   calla2,
-  cotton,
+  cotton_minify,
   cotton2,
   half,
   lemon,

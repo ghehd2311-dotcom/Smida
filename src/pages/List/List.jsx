@@ -3,16 +3,16 @@ import { scentDetails } from '@/constants/scentDetails'
 import { surveyQuestions } from '@/constants/surveyQuestions'
 import { getIntensity, getMatches, getRanking } from '@/utils/surveyResult'
 import styles from './List.module.scss'
-import calla from '@/assets/scents/calla.webp'
-import peach from '@/assets/scents/peach.webp'
-import lemon from '@/assets/scents/lemon.webp'
-import rosemary from '@/assets/scents/rosemary.webp'
-import birch from '@/assets/scents/birch.webp'
-import cotton from '@/assets/scents/cotton.webp'
+import calla from '@/assets/images/calla.webp'
+import peach from '@/assets/images/peach.webp'
+import lemon from '@/assets/images/lemon.webp'
+import rosemary from '@/assets/images/rosemary.webp'
+import birch from '@/assets/images/birch.webp'
+import cotton_minify from '@/assets/images/cotton_minify.webp'
 
 // 일단 목업으로 진행 (id 는 Detail 페이지의 scentName 과 동일)
 // english: 카드 사진 속 개체 이름, description: 시안처럼 두 줄로 나눠 보여 줌
-const scents = [
+const images = [
   {
     id: 'floral',
     image: calla,
@@ -60,7 +60,7 @@ const scents = [
   },
   {
     id: 'musk',
-    image: cotton,
+    image: cotton_minify,
     family: '머스크',
     english: 'Cotton',
     title: '포근한 코튼 향',
@@ -82,7 +82,7 @@ function List() {
   }))
   const intensity = getIntensity(picks)
   const matches = getMatches(picks)
-  const sortedScents = getRanking(picks).map((id) => scents.find((scent) => scent.id === id))
+  const sortedScents = getRanking(picks).map((id) => images.find((scent) => scent.id === id))
 
   function handleRetake() {
     resetAnswers()
