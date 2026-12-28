@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import useTyping from '@/hooks/useTyping'
 import styles from './Hero.module.scss'
 
 // 마우스가 첫 화면 아래쪽에 있으면 커서를 원형 화살표로 바꾸고, 어디를 눌러도 시작합니다
@@ -53,6 +54,8 @@ function useStartCursor(sectionRef, cueRef, cursorRef, textRef) {
   }, [sectionRef, cueRef, cursorRef, textRef])
 }
 
+const CUE_TEXT = '스크롤해서 내 향기 찾기'
+
 function Hero({ active, onStart }) {
   const sectionRef = useRef(null)
   const cueRef = useRef(null)
@@ -60,6 +63,7 @@ function Hero({ active, onStart }) {
   const textRef = useRef(null)
 
   useStartCursor(sectionRef, cueRef, cursorRef, textRef)
+  const typing = useTyping(CUE_TEXT)
 
   return (
     <section ref={sectionRef} className={styles.hero} data-active={active}>
@@ -73,9 +77,18 @@ function Hero({ active, onStart }) {
         </p>
       </div>
 
-      <button ref={cueRef} type="button" className={styles.cue} onClick={onStart}>
-        <span className={styles.sheen} data-bee-guide>
-          스크롤해서 내 향기 찾기
+      <button
+        ref={cueRef}
+        type="button"
+        className={styles.cue}
+        onClick={onStart}
+        aria-label={CUE_TEXT}
+      >
+        {/* 아직 안 친 글자도 자리는 차지하게 두어(숨김) 글자 폭이 흔들리지 않게 함 */}
+        <span className={styles.sheen} data-bee-guide aria-hidden="true">
+          {CUE_TEXT.slice(0, typing.count)}
+          {typing.caret && <span className={styles.caret} />}
+          <span className={styles.untyped}>{CUE_TEXT.slice(typing.count)}</span>
         </span>
       </button>
 

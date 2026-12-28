@@ -6,7 +6,7 @@
   z-index: -1;
   visibility: hidden;
   pointer-events: none;
-  background: url('@/assets/images/bee.webp') 0 0 / 400% 100%; // 날갯짓 4장
+  background: url('@/assets/images/bumblebee-fluffy-sprite.webp') 0 0 / 400% 100%; // 날갯짓 4장
   will-change: transform;
   animation: wing 0.15s steps(4) infinite;
 }

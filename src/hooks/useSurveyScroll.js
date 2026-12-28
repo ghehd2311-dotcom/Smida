@@ -3,6 +3,9 @@ import { useEffect, useRef, useState } from 'react'
 // 손을 뗀 뒤 가까운 화면으로 흘러가기 시작하는 시간
 const IDLE_DELAY = 130
 
+// 화면 사이를 자동으로 흘러가는 시간 배율 (1보다 작을수록 빠름). 0.7 = 1.4배 빠르게
+const SCROLL_SPEED = 0.7
+
 const prefersCalm = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
 const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2)
@@ -25,7 +28,7 @@ function startScroll(motion, panel, ms) {
     return
   }
 
-  motion.auto = { from: window.scrollY, to: top, start: performance.now(), ms }
+  motion.auto = { from: window.scrollY, to: top, start: performance.now(), ms: ms * SCROLL_SPEED }
 }
 
 // 화면 하나가 한 장(panel)인 스크롤. panel 0 은 첫 화면, 그 뒤는 문항
