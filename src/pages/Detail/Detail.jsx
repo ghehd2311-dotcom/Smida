@@ -3,6 +3,7 @@ import { Link, useOutletContext, useParams } from 'react-router'
 import { scentDetails } from '@/constants/scentDetails'
 import { scents } from '@/constants/scents'
 import { surveyQuestions } from '@/constants/surveyQuestions'
+import { copyText } from '@/utils/copyText'
 import { getIntensity, getMatches } from '@/utils/surveyResult'
 import DetailHero from './DetailHero'
 import MatchReasons from './MatchReasons'
@@ -35,12 +36,8 @@ function Detail() {
   }, [copyState])
 
   async function copyAddress() {
-    try {
-      await navigator.clipboard.writeText(window.location.href)
-      setCopyState('done')
-    } catch {
-      setCopyState('fail')
-    }
+    const copied = await copyText(window.location.href)
+    setCopyState(copied ? 'done' : 'fail')
   }
 
   const copyLabel = {
