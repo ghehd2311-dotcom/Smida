@@ -83,8 +83,8 @@ function Home() {
     clearTimers()
     setMax(Math.max(motionRef.current.max, index + 2))
 
-    // 고른 선택지를 검정으로 잠깐 보여준 뒤 다음 화면으로
-    later(() => scrollToPanel(index + 2, isLast ? 2200 : 2600), calm ? 0 : 520)
+    // 고르자마자 바로 다음 화면으로 (고른 선택지는 흘러가는 동안 검정으로 보임)
+    later(() => scrollToPanel(index + 2, 860), 0)
 
     if (!isLast) return
 
@@ -93,7 +93,7 @@ function Home() {
         if (complete) navigate('/list')
         else scrollToPanel(getOpenPanel(answersRef.current), 1800)
       },
-      calm ? 50 : 2300,
+      calm ? 50 : 750,
     )
   }
 
