@@ -9,7 +9,7 @@ import styles from './Header.module.scss'
 const MENU = [
   { label: '향기 찾기', to: '/', end: true },
   { label: '추천 결과', to: '/list' },
-  { label: '향 계열 안내', to: '/detail/citrus', match: '/detail/*' },
+  // { label: '향 계열 안내', to: '/detail/citrus', match: '/detail/*' },
 ]
 
 // 낮/밤 전환: 점 하나와 글자. 글자는 누르면 바뀔 모드
