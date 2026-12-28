@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { scentDetails } from '@/constants/scentDetails'
+import { scents } from '@/constants/scents'
 import styles from './Detail.module.scss'
 
 function Detail() {
@@ -33,6 +34,27 @@ function Detail() {
   }[copyState]
 
   if (!scent) {
+    // 목록에는 있지만 상세 내용이 아직 없는 향
+    const preparing = scents.find((item) => item.id === scentName)
+
+    if (preparing) {
+      return (
+        <section className={styles.empty}>
+          <img className={styles.emptyImage} src={preparing.image} alt="" />
+          <p>
+            {preparing.family} · <span lang="en">{preparing.english}</span>
+          </p>
+          <h1>{preparing.title}</h1>
+          <p>{preparing.description.join(' ')}</p>
+          <p>{preparing.notes.join(' · ')}</p>
+          <p className={styles.preparing}>상세 내용은 준비 중이에요.</p>
+          <Link to="/list" className={styles.back}>
+            ← 추천 결과로 돌아가기
+          </Link>
+        </section>
+      )
+    }
+
     return (
       <section className={styles.empty}>
         <h1>존재하지 않는 향입니다.</h1>
