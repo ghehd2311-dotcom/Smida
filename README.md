@@ -37,6 +37,20 @@ npm run dev
 | `npm run format`       | Prettier 포맷 적용  |
 | `npm run format:check` | Prettier 포맷 확인  |
 
+## 폰트 부분집합
+
+Pretendard 와 Noto Serif KR 은 필요한 글자만 담은 `public/fonts/*-subset.woff2` 를 사용합니다.
+담는 글자는 `src`·`index.html` 의 모든 글자, KS X 1001 한글 2,350자, 영문·숫자·기본 문장부호입니다.
+
+새 문구를 추가했다면 아래 명령으로 다시 만들고, 바뀐 폰트 파일을 함께 커밋합니다.
+
+```bash
+npm run fonts
+```
+
+- 원본 폰트는 `fonts/` 에 있으며 배포되지 않습니다. 부분집합 파일을 원본으로 쓰지 마세요.
+- 원본에 없는 글자는 다시 만들어도 추가되지 않고 기본 폰트로 표시됩니다.
+
 ## 코드 스타일
 
 Prettier 권장 설정 (`.prettierrc`):
