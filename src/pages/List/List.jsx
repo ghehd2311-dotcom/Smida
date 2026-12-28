@@ -34,7 +34,7 @@ function List() {
           <ul className={styles.answers}>
             <li className={styles.answersLabel}>{isExample ? '예시 답변' : '내 답변'}</li>
             {chips.map((chip) => (
-              <li key={chip.id} className={styles.answer}>
+              <li key={chip.id} className={styles.answer} title={chip.text}>
                 {chip.text}
               </li>
             ))}

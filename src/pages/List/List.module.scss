@@ -45,7 +45,8 @@ $compact-card: 300px; // 카드 안 여백과 배치를 좁게 바꾸는 카드 
   align-items: end;
   padding: clamp(36px, 6vh, 68px) 0 clamp(28px, 4vh, 44px);
 
-  @media (max-width: $narrow) {
+  // 답변이 덜 잘리도록 버튼을 아래로 내림
+  @media (max-width: 900px) {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -73,21 +74,28 @@ $compact-card: 300px; // 카드 안 여백과 배치를 좁게 바꾸는 카드 
   list-style: none;
   font-size: 15px;
 
-  // 답변은 2줄까지만: 좁은 화면에서는 두 줄로 고정하고 넘치면 가로로 넘겨 봄
+  // 답변은 2줄까지만: 좁은 화면에서는 한 줄에 4개씩 두고 넘치는 글자는 말줄임
   @media (max-width: 900px) {
     display: grid;
-    grid-template-rows: repeat(2, auto);
-    grid-auto-flow: column;
-    grid-auto-columns: max-content;
-    overflow-x: auto;
-    scrollbar-width: none;
+    grid-template-columns: auto repeat(4, minmax(0, max-content));
+    justify-content: start;
+  }
+
+  @media (max-width: $narrow) {
+    grid-template-columns: repeat(4, minmax(0, max-content));
   }
 }
 
 .answersLabel {
-  grid-row: 1 / -1;
+  grid-row: span 2;
   padding-right: 12px;
   color: var(--color-soft);
+
+  // 아주 좁으면 칩 자리를 넓히려고 이름표를 윗줄로 올림
+  @media (max-width: $narrow) {
+    grid-row: auto;
+    grid-column: 1 / -1;
+  }
 }
 
 .answer {
@@ -95,8 +103,14 @@ $compact-card: 300px; // 카드 안 여백과 배치를 좁게 바꾸는 카드 
   border: 1px solid var(--color-line);
   border-radius: v.$radius-md;
   background: var(--color-plate);
+  overflow: hidden;
   text-align: center;
+  text-overflow: ellipsis;
   white-space: nowrap;
+
+  @media (max-width: $narrow) {
+    padding: 4px 8px;
+  }
 }
 
 .intensity {
@@ -109,7 +123,7 @@ $compact-card: 300px; // 카드 안 여백과 배치를 좁게 바꾸는 카드 
   gap: 12px;
   justify-items: end;
 
-  @media (max-width: $narrow) {
+  @media (max-width: 900px) {
     justify-items: start;
   }
 }
