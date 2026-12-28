@@ -137,7 +137,7 @@ function Bee({ motionRef }) {
 
       const { width, height, headerHeight, tall, unit } = view
       const { cur, auto, plants } = motionRef.current
-      const size = unit * (tall ? 0.082 : 0.056)
+      const size = unit * (tall ? 0.062 : 0.042)
       const panel = Math.round(cur)
 
       if (panel !== 0) {

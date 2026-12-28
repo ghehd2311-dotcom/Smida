@@ -72,13 +72,13 @@
 
 .bee {
   position: absolute;
-  top: 35%;
-  left: 83%;
-  width: 16%;
+  top: 40%;
+  left: 85%;
+  width: 12%;
   aspect-ratio: 1;
 
   // 가로 4프레임 스프라이트로 날갯짓합니다
-  background: url('@/assets/images/bee.webp') 0 0 / 400% 100% no-repeat;
+  background: url('@/assets/images/bumblebee-fluffy-sprite.webp') 0 0 / 400% 100% no-repeat;
   rotate: 12deg;
   animation:
     flap 0.16s steps(4, jump-none) infinite,
