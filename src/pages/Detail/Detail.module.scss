@@ -11,6 +11,18 @@
   text-align: center;
 }
 
+// 상세 내용 준비 중인 향
+.emptyImage {
+  display: block;
+  width: min(70%, 320px);
+  margin: 0 auto 24px;
+}
+
+.preparing {
+  margin: 32px 0 12px;
+  color: var(--color-soft);
+}
+
 // 상세 페이지 제목(h2, h3)은 명조. 본문(p)은 기존 폰트(Pretendard) 그대로
 .detail h2,
 .detail h3 {
