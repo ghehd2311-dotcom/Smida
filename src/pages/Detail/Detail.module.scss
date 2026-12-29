@@ -198,6 +198,7 @@ $line: 1px solid var(--color-line);
   --y: var(--dy);
   --w: var(--dw);
   --h: var(--dh);
+  --side: var(--ds);
 
   position: absolute;
   z-index: var(--dz);
@@ -250,7 +251,8 @@ $line: 1px solid var(--color-line);
   --ax: calc(7 * var(--z));
   --ay: 0px;
 
-  translate: var(--fx) var(--fy);
+  // 스크롤하면(--spread 0 → 1) 양옆 사진이 바깥으로 벌어짐
+  translate: calc(var(--fx) + var(--spread, 0) * var(--side) * 35cqw) var(--fy);
   animation:
     floatX 7.33s ease-in-out infinite alternate,
     floatY 4.4s ease-in-out infinite alternate;
@@ -351,6 +353,7 @@ $line: 1px solid var(--color-line);
     --y: var(--my);
     --w: var(--mw);
     --h: var(--mh);
+    --side: var(--ms);
 
     z-index: var(--mz);
     rotate: var(--mr);
